@@ -28,6 +28,11 @@ abort "File counts differ from article" unless counts.sum == 192_966 && by_id[1]
 end
 
 abort "Missing homepage link" unless read.call("index.md").include?("'/frontier-drops/' | relative_url")
+layout = read.call("_layouts/frontier.html")
+abort "Check newsletter links in the header and About" unless layout.include?("https://eldefrawy.substack.com/subscribe") &&
+  layout.scan('href="{{ newsletter_url }}"').size == 2
+abort "Keep Atom available to readers through discovery only" unless layout.include?('rel="alternate" type="application/atom+xml"') &&
+  layout.scan('/frontier-drops/feed.xml').size == 1
 %w[index.html feed.xml].each do |page|
   abort "Drops must be newest first" unless read.call("frontier-drops/#{page}").match?(/site\.drops\s*\|\s*sort: ['"]date['"]\s*\|\s*reverse/)
 end

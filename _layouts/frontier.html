@@ -27,15 +27,16 @@
   {% endif %}
 </head>
 <body>
+  {% assign newsletter_url = "https://eldefrawy.substack.com/subscribe" %}
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="masthead wrap">
     <a class="author" href="{{ '/' | relative_url }}">{{ site.author.name | escape }}</a>
     <nav aria-label="Frontier Drops">
       <a href="{{ '/frontier-drops/' | relative_url }}"{% if page.timeline %} aria-current="page"{% endif %}>Timeline</a>
       <button type="button" onclick="document.querySelector('#about').showModal()">About</button>
-      <a class="feed-link" href="{{ '/frontier-drops/feed.xml' | relative_url }}" aria-label="Frontier Drops Atom feed">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.6" fill="currentColor"/><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/></svg>
-        <span>Feed</span>
+      <a class="newsletter-link" href="{{ newsletter_url }}" aria-label="Subscribe on Substack to Karim Eldefrawy’s newsletter">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        <span>Subscribe<span class="newsletter-platform"> on Substack</span></span>
       </a>
     </nav>
   </header>
@@ -49,7 +50,7 @@
     <h2 id="about-title">About Frontier Drops</h2>
     <p>I’m <a href="{{ '/' | relative_url }}">Karim Eldefrawy</a>. I write this independent journal about research from frontier AI labs in cryptography, complexity theory and related areas of computer science.</p>
     <p>I use AI to help me read the papers, compare statements with their sources and draw the maps. I distinguish my observations from the authors’ reports of formal verification.</p>
-    <p>I list the newest releases first. You can follow along via the <a href="{{ '/frontier-drops/feed.xml' | relative_url }}">Atom feed</a>.</p>
+    <p>For more of my writing on cryptography, AI and cybersecurity, <a href="{{ newsletter_url }}">subscribe to my newsletter on Substack</a>.</p>
   </dialog>
 </body>
 </html>
