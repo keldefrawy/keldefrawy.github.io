@@ -28,6 +28,8 @@ updates:
     url: https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9
 ---
 
+<p class="authorship-note" role="note"><strong>A Note on Authorship.</strong> All 222 numbered READMEs say “By Claude.” Throughout this analysis, I use “the authors” as shorthand for the contributors to each note. The byline doesn’t tell me which models or agents were involved or whether people helped write or review the note.</p>
+
 <nav class="essay-nav" aria-label="In This Article">
   <a href="#pqc-forum">PQC Forum</a>
   <a href="#analysis">Four Notes</a>
@@ -112,6 +114,7 @@ I expected that counting papers would give me a reasonable first estimate of the
 | Folders with a PDF | 210 | Twelve entries have no PDF |
 | PDF files | 212 | One folder has three PDFs |
 | Catalog entries tagged as papers | 208 | A classification supplied by the catalog |
+{: .release-counts }
 
 I gave each folder one dot. File counts vary widely. [Note 001](#note-1) accounts for more than half the file paths in the numbered folders. The median is 97 paths per folder.
 
@@ -161,7 +164,7 @@ I distinguish **578 catalog links** from **75 suggested reading steps**. Togethe
 
 For [Note 018](#read-18), I counted the numbered READMEs with a direct relative Markdown link to its README, counting each source once. I excluded the collection guide and links to folders or other files.
 
-Each numbered README credits Claude. The authors describe the [collection](https://github.com/anthropics/crypto-notes#readme) as work in progress.
+The authors describe the [collection](https://github.com/anthropics/crypto-notes#readme) as work in progress.
 
 </details>
 </div>

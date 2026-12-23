@@ -1,6 +1,9 @@
 .analysis .article-top { padding: 17px 0 10px; border: none; }
 .article-top .back { margin-bottom: 14px; }
 .article-top h1 { margin: 12px 0; font-size: clamp(48px, 5.3vw, 76px); }
+.authorship-note { max-width: 975px; margin: 4px 0 12px; padding-left: 14px; border-left: 3px solid var(--accent-border); color: var(--secondary); font-size: 15px; text-wrap: pretty; }
+.authorship-note strong { color: var(--ink); font-weight: 600; }
+.release-counts :is(th, td):nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .picks-heading, .more-readings, .reading, .explorer { scroll-margin: 18px; }
 .picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.15vw, 17px); }
 .pick {
