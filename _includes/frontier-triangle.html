@@ -1,0 +1,38 @@
+<figure class="frontier-triangle" aria-label="Edge weights and vertex sums on a triangle">
+  <svg viewBox="0 0 320 240" role="img" aria-label="Weights AB 1, BC 2, CA 3. Vertex sums A 4, B 3, C 5.">
+    <g class="triangle-lines">
+      <path data-side="AB" d="M160 39 60 201" />
+      <path data-side="BC" d="M60 201H260" />
+      <path data-side="CA" d="M260 201 160 39" />
+    </g>
+    <g class="triangle-weights">
+      <g transform="translate(110 120)"><rect x="-15" y="-15" width="30" height="30" rx="7" /><text data-weight="AB" y="6">1</text></g>
+      <g transform="translate(160 201)"><rect x="-15" y="-15" width="30" height="30" rx="7" /><text data-weight="BC" y="6">2</text></g>
+      <g transform="translate(210 120)"><rect x="-15" y="-15" width="30" height="30" rx="7" /><text data-weight="CA" y="6">3</text></g>
+    </g>
+    <g class="triangle-vertices">
+      <g transform="translate(160 39)"><circle r="32" /><text y="-9">A</text><text data-sum="A" y="18">4</text></g>
+      <g transform="translate(60 201)"><circle r="32" /><text y="-9">B</text><text data-sum="B" y="18">3</text></g>
+      <g transform="translate(260 201)"><circle r="32" /><text y="-9">C</text><text data-sum="C" y="18">5</text></g>
+    </g>
+  </svg>
+  <div>
+    <form aria-label="Choose edge weights" hidden>
+      <strong>Choose Edge Weights</strong>
+      {% assign triangle_edges = "AB,1,2,3|BC,2,4,6|CA,3,5,7" | split: "|" %}
+      {% for edge in triangle_edges %}
+      {% assign values = edge | split: "," %}
+      <div class="triangle-options" role="radiogroup" aria-label="Edge {{ values.first }}">
+        <span>{{ values.first }}</span>
+        {% for weight in values offset:1 %}
+        <label>
+          <input type="radio" name="{{ values.first }}" value="{{ weight }}"{% if forloop.first %} checked{% endif %}>
+          <span>{{ weight }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </form>
+    <div class="triangle-status" role="status">All three vertex sums differ.</div>
+  </div>
+</figure>

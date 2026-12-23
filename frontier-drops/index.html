@@ -1,0 +1,53 @@
+---
+layout: frontier
+timeline: true
+title: Frontier Drops
+image:
+  path: /assets/images/frontier-drops-share.png
+  width: 1200
+  height: 630
+  alt: Frontier Drops by Karim Eldefrawy, with a blue wave of intersecting curves.
+description: AI-assisted analysis, verification, and visualization of cryptography and complexity theory drops from frontier AI labs.
+---
+<section class="intro">
+  <div>
+    <h1>Frontier <em>Drops</em><span>.</span></h1>
+    <p>{{ page.description | escape }}</p>
+  </div>
+  <img src="{{ '/assets/images/frontier-wave.svg' | relative_url }}" width="620" height="260" alt="">
+</section>
+
+{% assign drops = site.drops | sort: 'date' | reverse %}
+<section aria-labelledby="releases">
+  <div class="timeline-heading">
+    <h2 id="releases">Release Timeline</h2>
+    <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m-4-4 4 4 4-4M12 5h9m-9 5h6m-4 5h2"/></svg>Newest First</span>
+  </div>
+  <ol class="timeline">
+    {% for drop in drops %}
+    <li data-lab="{{ drop.lab | slugify | escape }}">
+      <time datetime="{{ drop.date | date_to_xmlschema }}">{{ drop.date | date: "%b %-d" }}<span>{{ drop.date | date: "%Y" }}</span></time>
+      <article class="drop-card">
+        <div class="card-copy">
+          <div class="byline">
+            {% include frontier-lab.html lab=drop.lab %}
+            <span class="kicker">Drop {{ forloop.rindex | prepend: '00' | slice: -3, 3 }}</span>
+          </div>
+          <h3><a href="{{ drop.url | relative_url }}">{{ drop.title | escape }}</a></h3>
+          <p>{{ drop.description | escape }}</p>
+          <div class="actions">
+            <a class="primary" href="{{ drop.url | relative_url }}">Read Analysis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="source" href="{{ drop.source }}">Source <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          </div>
+        </div>
+        {% if drop.cover %}
+        <a class="cover graph" href="{{ drop.url | relative_url }}{% if drop.explorer %}#map{% endif %}" aria-label="{{ drop.cover_label | escape }} for {{ drop.title | escape }}">
+          {% include {{ drop.cover }} %}
+          <span>{{ drop.cover_label | escape }} <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span>
+        </a>
+        {% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

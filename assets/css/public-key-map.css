@@ -1,0 +1,179 @@
+.routes { padding-top: 21px; }
+.route-intro > a, .route-method a, .route-legend a { font-size: 15px; color: var(--accent-deep); }
+.routes a:hover, .routes summary:hover { text-decoration: underline; }
+.route-method a { text-decoration: underline; text-underline-offset: .18em; }
+.route-intro h1 { margin: 13px 0 10px; font: 400 clamp(43px,5vw,72px)/1.05 var(--serif); color: var(--accent-deep); letter-spacing: -.044em; }
+.route-intro em { color: var(--accent); }
+.route-intro p { color: var(--secondary); font-size: 18px; line-height: 1.45; letter-spacing: -.012em; text-wrap: pretty; }
+#route-controls { display: grid; grid-template-columns: auto 1.45fr 1fr 1fr auto; gap: 10px; margin: 23px 0 15px; }
+#route-controls, #route-dialog { font-size: 15px; }
+.route-view, .route-query, .routes select {
+  border: 1px solid var(--line); border-radius: 9px; min-width: 0;
+  background: var(--paper); min-height: 44px;
+}
+.routes select { color: var(--ink); font: inherit; padding: 7px 10px; text-overflow: ellipsis; cursor: pointer; }
+.route-view, .route-view button, .route-query, .route-key, .route-meta, .route-actions { display: flex; align-items: center; }
+.route-view { padding: 3px; gap: 2px; background: #f6f8fa; }
+.route-view button { flex: 1; justify-content: center; height: 100%; gap: 7px; padding: 6px 13px; font-weight: 550; border-radius: 6px; }
+.route-view button[aria-pressed=true], #route-compare { background: var(--accent-deep); color: white; }
+.route-query { gap: 9px; padding: 8px 12px; color: var(--secondary); }
+.route-query:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.route-query input { outline: 0; flex: 1; min-width: 0; color: var(--ink); }
+.route-query input::placeholder { color: var(--secondary); }
+#route-reset { color: var(--accent-deep); font-weight: 550; padding: 0 8px; }
+#route-reset:hover, #route-copy:hover { text-decoration: underline; }
+#route-status:not(:empty) { padding: 9px 13px; border-radius: 8px; background: var(--accent-subtle); margin-bottom: 12px; font-size: 14px; }
+#route-map { display: grid; grid-template-columns: 62% 38%; border-radius: 17px; border: 1px solid var(--line); overflow: hidden; scroll-margin-block: 16px; }
+.route-visual { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 10px 16px 0; }
+.route-canvas { position: relative; container-type: inline-size; margin-block: auto; }
+#route-graph { width: 74%; position: relative; margin: auto; aspect-ratio: 1; }
+#route-graph svg { fill: none; overflow: visible; pointer-events: none; }
+.route-orbit { stroke: #b6def650; stroke-width: 1; }
+#route-arcs path { stroke-width: 4; stroke-linecap: round; }
+#route-arcs .dim { opacity: .23; }
+#route-lines path { opacity: .31; stroke-width: 1.25; }
+#route-lines .order { stroke-dasharray: 5 5; opacity: .8; stroke-width: 1.6; }
+#route-lines .active { opacity: 1; stroke-width: 2; }
+.route-node {
+  width: 7.4%; aspect-ratio: 1; position: absolute; transform: translate(-50%,-50%);
+  border-radius: 50%; color: #071933; background: var(--tone);
+  font: 650 clamp(11px,1.85cqw,14px)/1 var(--mono); letter-spacing: -.045em;
+  display: grid; place-items: center; border: 1px solid #ffffff60; box-shadow: 0 0 0 2px #0c2443;
+}
+.route-node.connected:not(:disabled) { box-shadow: 0 0 0 2px #0c2443, 0 0 0 3px var(--tone); }
+.route-node[aria-pressed=true] {
+  color: #082141; background: white; box-shadow: 0 0 0 2px #0c2443, 0 0 0 5px var(--tone), 0 0 18px 5px var(--tone);
+}
+.route-node:hover:not(:disabled), .route-node:focus-visible { outline: 2px solid white; outline-offset: 2px; z-index: 1; }
+.route-node:disabled { opacity: .26; cursor: default; }
+.route-tip {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 2; pointer-events: none;
+  border-radius: 9px; width: max-content; max-width: 60%; background: white; color: var(--ink); box-shadow: 0 2px 12px #00102b60;
+  padding: 9px 12px; font-size: 14px; font-weight: 580; text-align: center;
+}
+.route-names button { position: absolute; width: 15%; color: var(--tone); font-size: clamp(12px,2.02cqw,15px); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.route-names button:hover, .route-names button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+.route-names button:focus-visible { outline-color: white; }
+.route-names button::before { content: ''; display: block; width: 23px; height: 3px; border-radius: 4px; margin: 0 auto 8px; background: currentColor; }
+.route-names button:nth-child(1) { right: 4%; top: 9%; }
+.route-names button:nth-child(2) { right: 0; top: 46%; }
+.route-names button:nth-child(3) { right: 4%; bottom: 9%; }
+.route-names button:nth-child(4) { left: 4%; bottom: 9%; }
+.route-names button:nth-child(5) { left: 0; top: 46%; }
+.route-names button:nth-child(6) { left: 4%; top: 9%; }
+.route-key { border-top: 1px solid #ffffff3d; color: #deebfb; font-size: 13px; gap: 19px; padding: 14px 5px 15px; }
+.route-key span:not(:last-child)::before { content: ''; display: inline-block; width: 23px; vertical-align: middle; margin-right: 6px; border-top: 2px solid #83c5fa; }
+.route-key span.key-order::before { border-top: 2px dashed #ffd582; }
+#route-count { margin-left: auto; font-weight: 600; }
+#route-detail { display: flex; flex-direction: column; min-width: 0; min-height: 544px; background: white; }
+#route-up { display: none; color: var(--accent-deep); font-size: 14px; }
+.route-overview { padding: 17px 23px 18px; }
+.route-meta { gap: 6px; }
+.route-meta strong { color: var(--accent-deep); font-size: 13px; font-weight: 600; margin-right: auto; }
+.route-meta button { height: 32px; width: 32px; flex: none; border-radius: 50%; border: 1px solid var(--line); color: var(--accent-deep); font-size: 18px; }
+.route-meta button:disabled { opacity: .3; cursor: default; }
+.route-meta button:enabled:hover { background: var(--accent-subtle); border-color: var(--accent); }
+#route-detail h2 { font: 400 clamp(28px,2.3vw,35px)/1.05 var(--serif); letter-spacing: -.03em; margin-top: 9px; }
+.routes dl { margin: 15px 0; }
+.routes dt { font-weight: 650; color: var(--accent-deep); font-size: 14px; margin-top: 12px; }
+.routes dd { margin: 3px 0 0; font-size: 15px; line-height: 1.43; }
+.route-actions { gap: 15px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: var(--accent-deep); }
+#route-compare { padding: 8px 12px; border-radius: 7px; }
+#route-compare:hover { background: var(--accent); }
+#related-title { font-size: 15px; letter-spacing: -.02em; font-weight: 620; background: #f6f8fa; padding: 10px 23px; border-block: 1px solid var(--line); }
+#related-notes { flex: 1 0 0; min-height: 118px; overflow: auto; scrollbar-width: thin; }
+.route-related { display: block; color: var(--ink); width: 100%; text-align: left; padding: 12px 23px; border-bottom: 1px solid var(--line); }
+#related-notes:focus-visible, .route-related:focus-visible { outline-offset: -3px; }
+.route-related:hover { background: var(--accent-subtle); }
+.route-related strong { color: var(--accent-deep); display: flex; gap: 6px; justify-content: space-between; font-size: 15px; font-weight: 570; }
+.route-direction { display: grid; grid-template-columns: auto 1fr; gap: 9px; color: var(--secondary); margin-top: 6px; font-size: 13px; line-height: 1.45; }
+.route-direction b { font: 500 12px/1.6 var(--mono); color: var(--ink); }
+.route-none { font-size: 15px; margin: 16px 23px; color: var(--secondary); }
+.route-method { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; padding-top: 27px; }
+.route-method h2 { font-size: 19px; letter-spacing: -.026em; font-weight: 620; }
+.route-method p, .route-legend { font-size: 15px; color: var(--secondary); line-height: 1.55; margin-top: 6px; }
+.route-legend { margin-top: 18px; }
+.route-legend p { margin-bottom: 10px; max-width: 850px; }
+.route-legend summary, .route-legend a, #route-table a { color: var(--accent-deep); font-weight: 550; }
+.route-legend summary { margin-bottom: 8px; }
+#route-table { text-align: left; border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 15px; margin-top: 16px; }
+#route-table caption { text-align: left; font-weight: 600; font-size: 20px; letter-spacing: -.02em; margin-bottom: 12px; }
+#route-table thead { position: sticky; top: 0; background: var(--accent-subtle); }
+#route-table th, #route-table td { padding: 15px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#route-table th:first-child { width: 27%; }
+#route-table th { font-weight: 600; }
+#route-table tbody tr:hover { background: #fafcff; }
+#route-table small { display: block; color: var(--secondary); font-weight: 400; margin-top: 4px; }
+#route-table span { font: 600 13px var(--mono); margin-right: 4px; }
+#route-dialog { width: 780px; max-width: 94vw; max-height: 92vh; padding: 30px; }
+#route-dialog h2 { font-size: 34px; margin-bottom: 20px; }
+#route-dialog label { display: flex; align-items: center; gap: 12px; font-weight: 550; }
+#compare-with { flex: 1; font-weight: 400; }
+#compare-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; margin: 20px 0; }
+#compare-pair section { padding: 16px; background: var(--accent-subtle); border-radius: 10px; }
+#compare-pair dl { margin-bottom: 0; }
+#route-dialog h3 { font-size: 17px; font-weight: 620; }
+#compare-links .route-direction { font-size: 14px; }
+@media (max-width: 1120px) {
+  #route-map { grid-template-columns: 58% 42%; }
+  .route-overview { padding-inline: 16px; }
+  .route-actions { gap: 12px; }
+  .route-visual { padding-inline: 10px; }
+  #route-controls { grid-template-columns: auto 1.36fr 1fr 1fr auto; gap: 7px; font-size: 14px; }
+}
+@container (max-width: 600px) {
+  #route-graph { width: min(100%, 500px); }
+  .route-names { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 15px; }
+  .route-names button { position: static; width: auto; font-size: 13px; padding: 4px 0; }
+  .route-names button::before { width: 15px; height: 2px; margin-bottom: 5px; }
+  .route-node { font-size: clamp(10px,2.9cqw,14px); }
+}
+@media (max-width: 900px) {
+  #route-up { display: block; margin-right: 3px; }
+  #route-map { display: block; }
+  #route-controls { grid-template-columns: 1fr 1fr auto; }
+  .route-view { grid-row: 1; grid-column: 1; }
+  .route-query { grid-row: 1; grid-column: 2 / -1; }
+  .route-query input, .routes select { font-size: 16px; }
+  .route-visual { padding-inline: 14px; }
+  #route-detail { min-height: 0; scroll-margin: 12px; }
+  #related-notes { flex: auto; max-height: 350px; }
+  .route-overview { padding-inline: 20px; }
+  .route-meta button { height: 38px; width: 38px; }
+}
+@media (max-width: 670px) {
+  .route-intro h1 { font-size: clamp(37px,9vw,52px); }
+  .route-intro p { font-size: 16px; }
+  .route-method { display: block; padding-top: 6px; }
+  .route-method section { margin-top: 18px; }
+  .route-key { font-size: 12px; padding-inline: 0; gap: 10px; flex-wrap: wrap; }
+  .route-key span:not(:last-child)::before { width: 16px; margin-right: 4px; }
+  #route-controls { margin-top: 17px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .route-query { order: 1; flex-basis: 100%; }
+  #route-controls select { order: 2; flex: 1; font-size: 14px; }
+  .route-view { flex: 1; }
+  #route-reset { padding-inline: 10px; }
+  .route-actions { gap: 12px; font-size: 13px; }
+  .route-overview { padding-inline: 15px; }
+  .route-direction { gap: 7px; }
+  .route-related, #related-title { padding-inline: 15px; }
+  .route-visual { padding: 5px 7px 0; }
+  #route-table, #route-table tbody, #route-table tr:not([hidden]), #route-table td { display: block; }
+  #route-table caption { display: block; }
+  #route-table thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  #route-table th:first-child { display: block; width: 100%; background: var(--accent-subtle); }
+  #route-table td::before { display: block; content: attr(data-label); font-weight: 600; font-size: 14px; color: var(--accent-deep); }
+  #route-table td, #route-table th { padding: 12px; overflow-wrap: anywhere; }
+  #route-table tr { margin-bottom: 18px; }
+  #compare-pair { grid-template-columns: 1fr; }
+  #route-dialog { padding: 18px; }
+  #route-dialog h2 { font-size: 28px; }
+  #route-dialog label { display: block; }
+  #compare-with { width: 100%; margin-top: 6px; }
+}
+@media (max-width: 380px) {
+  .route-names { gap: 6px 3px; }
+  .route-names button { font-size: 12px; }
+  .route-node { font-size: 9px; }
+  #route-count { display: none; }
+}

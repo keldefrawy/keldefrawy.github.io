@@ -1,0 +1,83 @@
+# The first four readings follow the PQC Forum discussion.
+- id: 18
+  category: Construction
+  title: Public Keys from a Local Rule
+  reason: Note 018 caught my attention because the proof relies on a function that the encryption scheme never evaluates.
+  folder: 000018-pke-from-three-xors
+  paper: pke-from-three-xors.pdf
+  reference: Figure 1, p. 2
+  page: 2
+  related: [33, 31]
+- id: 192
+  category: Decidability
+  title: Word Equations with Length Constraints
+  reason: Word equations and linear constraints on lengths are separately decidable. The paper reports undecidability when the two are combined.
+  folder: 000192-word-equations-length-undecidable
+  paper: word-equations-length-undecidable.pdf
+  reference: Theorem 1.1, p. 1
+  page: 1
+  related: [191, 218]
+- id: 14
+  category: Specification Review
+  title: Translating Standards into Lean
+  reason: A proof can establish a property of a formal definition. How do I check that the definition captures every condition in the standard?
+  folder: 000014-standards
+  document: SOUNDNESS.md#kinds-of-evidence
+  reference: Kinds of Evidence
+  related: [215, 7]
+- id: 15
+  category: Model Assumptions
+  title: One Model, Six Projects
+  reason: Six projects use this processor model. I’d check which claims follow from the model and which depend on assumptions about the hardware.
+  folder: 000015-processor-model
+  document: SOUNDNESS.md#chain
+  reference: Proof Chain
+  related: [7, 14]
+- id: 7
+  category: Verification
+  title: What the ML-DSA Proof Covers
+  folder: 000007-verified-ml-dsa
+  paper: writeup/verified-ml-dsa.pdf
+  reference: Abstract, p. 1
+  page: 1
+  related: [14, 15]
+- id: 191
+  category: Computability
+  title: Can the Product Be Zero?
+  folder: 000191-matrix-mortality-undecidable
+  paper: matrix-mortality-undecidable.pdf
+  reference: Theorem 1.1, p. 1
+  page: 1
+  related: [192]
+- id: 214
+  category: Graph Theory
+  title: Weights on a Triangle
+  folder: 000214-list-1-2-3-conjecture
+  paper: list-1-2-3-conjecture.pdf
+  reference: Theorem 1.1, p. 1
+  page: 1
+  related: [218, 215]
+- id: 215
+  category: Graph Theory
+  title: Why the Modulus Must Be Odd
+  folder: 000215-modulo-orientations-from-networks
+  paper: modulo-orientations-from-networks.pdf
+  reference: Corollary 1.2, p. 2
+  page: 2
+  related: [14, 214]
+- id: 218
+  category: Discrete Geometry
+  title: What Graphs and Cubes Share
+  folder: 000218-cube-essential-cover-size
+  paper: cube-essential-cover-size.pdf
+  reference: Lemma 2.1, p. 2
+  page: 2
+  related: [214, 219, 192]
+- id: 219
+  category: Geometry
+  title: A Short Path or a Way to Find It?
+  folder: 000219-polyhedron-diameter-bound
+  paper: polyhedron-diameter-bound.pdf
+  reference: Section 9.1, p. 15
+  page: 15
+  related: [218]

@@ -1,0 +1,83 @@
+<section id="map" class="explorer" aria-labelledby="map-title"
+  data-catalog="{{ '/assets/data/frontier-catalog.json?v=' | append: site.github.build_revision | relative_url }}"
+  data-snapshot="{{ page.snapshot | escape }}">
+  <div class="map-intro">
+    <section id="catalog-method" aria-labelledby="guide-title">
+      <h2 id="guide-title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 10 7M7 16l10-7M6 9v6"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="18" cy="17" r="3"/></svg>
+        How to Read the Map
+      </h2>
+      <p>I gave each folder a dot. Pick an area, then a dot to follow its links. Use <strong>+</strong> on two entries to compare them.</p>
+      <details>
+        <summary>Search, Filters and an Example</summary>
+        <p>Search by title, number, tag or standard. The 222 numbered entries and the <a href="#note-0">collection guide</a> span 21 areas and 227 topic tags. The 201 subentries include 88 standards documents in <a href="#note-14">Note 014</a>.</p>
+        <p>I use <a href="#read-218">the cube example</a> to show how two notes can share a theorem. A curve can carry several labels. Open an entry to see who cites whom, or follow one of 16 reading paths.</p>
+      </details>
+    </section>
+    <section id="reading-the-evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2h1M14 2v6h5M8 14l3 3 5-6"/></svg>
+        Reading the Evidence
+      </h2>
+      <p>I use the Lean manifest to find formal statements and the checker report to see what the authors tested. I haven’t rerun the proofs.</p>
+      <details>
+        <summary>Evidence by the Numbers</summary>
+        <p>I count <strong>3,060 declarations in 204 Lean manifests</strong>. The remaining entries include 11 with checker documentation, six with reported replays of selected checks, one shared library and the guide.</p>
+        <p>All 222 numbered folders include Lean source files, 210 contain a PDF and 200 contain an SVG. The catalog labels 208 folders as containing a paper. The <strong>Paper</strong> filter uses that label.</p>
+      </details>
+    </section>
+  </div>
+  <div class="explorer-heading" id="public-key-map">
+    <h2 id="map-title">Interactive Map</h2>
+    <button type="button" class="pke-filter" aria-pressed="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c5-4 9 3 15 0v11c-6 3-10-4-15 0"/></svg>
+      Public-Key Constructions <span></span>
+    </button>
+    <a class="dedicated-map" href="{{ page.url | append: 'public-key-map/' | relative_url }}">Open the 29-Note Map ↗</a>
+    <a href="#analysis">Four Notes ↑</a>
+  </div>
+  <div class="catalog-status" role="status">
+    <p>223 entries, including the collection guide. <a href="{{ page.snapshot }}/notes">Browse the original folders ↗</a></p>
+    <noscript>Enable JavaScript for interactive browsing and comparisons.</noscript>
+  </div>
+  <div class="catalog" hidden>
+    <form class="catalog-tools" role="search">
+      <label class="catalog-search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+        <input type="search" placeholder="Search Notes" aria-label="Search Notes by Title, Tag, Standard or ID">
+      </label>
+      <select name="area" aria-label="Research Area"><option value="">All 21 Areas</option></select>
+      <select name="trail" aria-label="Reading Path"><option value="">Reading Paths</option></select>
+      <button type="button" class="more-filters" aria-expanded="false" aria-controls="catalog-filters">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+        <span>Filters</span>
+      </button>
+      <div id="catalog-filters" hidden></div>
+    </form>
+    <div class="compare-tray" hidden>
+      <span>Compare</span><div></div>
+      <button type="button" class="open-compare">Compare Entries</button>
+    </div>
+    <div class="atlas">
+      <div class="graph">
+        <div id="note-network" aria-hidden="true"></div>
+        <div class="map-key"><span class="link-total"></span><span>Select an area to expand it</span></div>
+      </div>
+      <div class="browser">
+        <div class="directory-meta">
+          <span role="status"></span>
+          <button type="button" class="reset" hidden>Clear Filters</button>
+          <span class="compare-hint">+ Compare</span>
+        </div>
+        <div class="directory" aria-label="Entry list" role="region" tabindex="0"></div>
+        <div class="record" aria-label="Selected entry" role="region" tabindex="-1" hidden></div>
+      </div>
+    </div>
+    <p class="caption">I’ve included 75 suggested reading steps among the 653 labels on 428 directed pairs. <a href="#sources">Sources and Counting Method</a></p>
+    <dialog class="comparison-dialog" aria-labelledby="comparison-title">
+      <form method="dialog"><button aria-label="Close comparison">×</button></form>
+      <h2 id="comparison-title">Compare Entries</h2>
+      <div class="comparison-content"></div>
+    </dialog>
+  </div>
+</section>

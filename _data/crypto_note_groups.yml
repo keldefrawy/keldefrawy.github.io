@@ -1,0 +1,162 @@
+# Editorial groups for the catalog entries tagged both "pke" and "construction".
+# The browser and the essay use the same IDs. These are reading suggestions.
+- title: Goldreich’s Function and Obfuscation
+  text: >
+    I’d read Notes 018 and 033 side by side. What interests me is where obfuscation
+    enters the argument. In 018 the authors derive the restricted form they need.
+    In 033 they start with a restricted obfuscator and a one-way function.
+    Note 031 changes the output length in the Goldreich construction.
+    Note 034 revisits it with uniform algorithms that receive no separate advice.
+  notes:
+    - id: 18
+      label: "Three XORs and an AND Gate"
+      assumes: "One-wayness of the specified Goldreich function. Each output bit depends on five input bits."
+      constructs: "Public-key encryption. The authors derive a restricted form of obfuscation as an intermediate step."
+    - id: 33
+      label: "Restricted Obfuscation"
+      assumes: "A one-way function and a restricted obfuscator for short inputs that meets the note’s size condition."
+      constructs: "Public-key encryption using the supplied obfuscator."
+    - id: 31
+      label: "Output Length"
+      assumes: "The note’s one-wayness assumption for a Goldreich function with reduced output length."
+      constructs: "Public-key encryption without requiring polynomial stretch in the function’s output."
+    - id: 34
+      label: "Uniformity"
+      assumes: "A uniform one-wayness assumption for the Goldreich family, with no separate advice string for each input length."
+      constructs: "A uniform version of the public-key construction studied in Note 018."
+- title: From Secret Keys to Public Keys
+  text: >
+    My first question here is what the authors need from the secret-key primitive.
+    Note 023 asks when a shallow block cipher can support public-key encryption.
+    Note 039 considers a cipher that can encrypt its own key. Notes 040 and 041
+    start from secret substitution tables. Each proposal relies on properties
+    of a particular family of functions.
+  notes:
+    - id: 23
+      label: "Shallow Ciphers"
+      assumes: "A family of shallow block ciphers meeting the note’s size and security conditions."
+      constructs: "Public-key encryption based on that family of symmetric ciphers."
+    - id: 39
+      label: "Circular Security"
+      assumes: "A shallow cipher with circular security, including the case where it encrypts its own key."
+      constructs: "Public-key encryption starting from the circularly secure cipher."
+    - id: 38
+      label: "Substitution–Permutation Networks"
+      assumes: "The note’s security assumption on a block cipher built from substitution and permutation layers."
+      constructs: "Public-key encryption based on that substitution–permutation family."
+    - id: 40
+      label: "CBC-MAC"
+      assumes: "The specified CBC-MAC family with a large secret substitution table and the security property in the note."
+      constructs: "Public-key encryption based on that particular message authentication code."
+    - id: 41
+      label: "Secret S-Boxes"
+      assumes: "The note’s assumption on secret substitution tables with a fixed number of rounds."
+      constructs: "Public-key encryption for the family and round counts covered by the paper’s assumption."
+    - id: 42
+      label: "Modular Functions"
+      assumes: "The specified security property of a keyed function combining arithmetic modulo two and modulo three."
+      constructs: "Public-key encryption from the mixed-modulus function."
+    - id: 45
+      label: "White-Box Programs"
+      assumes: "A white-box program that hides its key under the note’s specified limits on information leakage."
+      constructs: "Public-key encryption under that key-hiding guarantee."
+- title: Equations and Noise
+  text: >
+    I’d start with Notes 029 and 032. Both use equations with three variables.
+    Note 029 uses XOR with noise, and 032 works over a larger field. Notes 043,
+    053 and 070 all mention learning parity with noise (LPN). Here I’d look closely
+    at how each note defines the input distribution.
+  notes:
+    - id: 29
+      label: "Noisy 3-XOR"
+      assumes: "The noisy three-variable XOR assumption with a constant noise rate."
+      constructs: "Public-key encryption based on noisy 3-XOR equations."
+    - id: 32
+      label: "Three-Term Equations"
+      assumes: "The note’s assumption on linearly many noisy three-term equations over a larger field."
+      constructs: "Public-key encryption using this larger-field equation model."
+    - id: 43
+      label: "Variable-Density LPN"
+      assumes: "A variable-density version of the learning parity with noise (LPN) assumption."
+      constructs: "Public-key encryption for the specified variable-density setting."
+    - id: 53
+      label: "LPN"
+      assumes: "The learning parity with noise (LPN) assumption in the noise regime specified by the authors."
+      constructs: "Public-key encryption for the range of noise rates considered in the note."
+    - id: 70
+      label: "Sparse LPN"
+      assumes: "A sparse learning parity with noise (LPN) premise with a worst-case matrix and random errors."
+      constructs: "Public-key encryption under the stated sparse-matrix model."
+    - id: 65
+      label: "Planted XOR"
+      assumes: "The planted-XOR assumption for the distribution of equations specified in the note."
+      constructs: "Public-key encryption from the planted-XOR distribution."
+- title: Codes, Lattices and Algebra
+  text: >
+    I paired Notes 049 and 072 because both discuss code equivalence. Note 049
+    emphasizes the field over which the codes are defined. Note 072 asks for a
+    construction from a worst-case premise. The other starting points here are
+    algebraic systems in 067, matrix rank in 068 and lattice decoding in 071.
+  notes:
+    - id: 49
+      label: "Code Equivalence"
+      assumes: "The note’s code-equivalence assumption over large finite fields."
+      constructs: "Public-key encryption based on the large-field code-equivalence problem."
+    - id: 72
+      label: "Worst-Case Code Equivalence"
+      assumes: "A worst-case code-equivalence premise over very large prime fields."
+      constructs: "Public-key encryption under that worst-case premise."
+    - id: 67
+      label: "Oil and Vinegar"
+      assumes: "The stated security assumption for a particular Oil and Vinegar family of multivariate equations."
+      constructs: "Public-key encryption based on that multivariate family."
+    - id: 68
+      label: "MinRank"
+      assumes: "The plain MinRank assumption for a specified target matrix rank."
+      constructs: "Public-key encryption for the different target ranks covered by the note."
+    - id: 71
+      label: "Lattice Decoding"
+      assumes: "A worst-case bounded-distance decoding assumption for lattices with the note’s sublinear gap."
+      constructs: "Public-key encryption based on this lattice decoding premise."
+- title: Learning and Complexity Theory
+  text: >
+    What drew me to these three notes is how far their starting points seem from
+    encryption. Note 073 begins with learning a class of Boolean formulas, 074 with
+    random 3-SAT and 075 with circuit minimization. I read each as a conditional
+    claim about what would suffice for public-key encryption.
+  notes:
+    - id: 73
+      label: "Learning DNF"
+      assumes: "The note’s lower-bound assumption for learning Boolean formulas in disjunctive normal form (DNF) from uniform examples."
+      constructs: "Public-key encryption conditional on that learning assumption."
+    - id: 74
+      label: "Random 3-SAT"
+      assumes: "The stated refutation assumption for randomly generated 3-SAT formulas."
+      constructs: "Public-key encryption conditional on the random 3-SAT premise."
+    - id: 75
+      label: "Circuit Minimization"
+      assumes: "A worst-case circuit minimization assumption about distinguishing two ranges of circuit sizes from truth tables."
+      constructs: "Public-key encryption conditional on this circuit complexity premise."
+- title: Different Goals and Models
+  text: >
+    I set these four notes apart because the shared catalog tags hide a change
+    in the question. Note 030 asks about computing on encrypted data, 089 limits
+    circuit depth, 129 studies deniability and 132 focuses on correctness.
+    I’d keep those goals in view when comparing the conclusions.
+  notes:
+    - id: 30
+      label: "Homomorphic Encryption"
+      assumes: "A sparse, low-noise version of the learning parity with noise (LPN) assumption."
+      constructs: "Leveled fully homomorphic encryption for computations up to a chosen depth."
+    - id: 89
+      label: "Constant Depth"
+      assumes: "A restricted circuit model. The note limits circuit depth and does not posit a separate computational assumption in that model."
+      constructs: "Public-key encryption with a guarantee confined to the specified constant-depth circuit class."
+    - id: 129
+      label: "Deniability"
+      assumes: "Obfuscation and one-way functions satisfying the note’s assumptions."
+      constructs: "Fully deniable encryption, adding a deniability requirement to the usual encryption goal."
+    - id: 132
+      label: "Correctness"
+      assumes: "An existing encryption scheme with the stated subexponential security guarantee that allows occasional decryption errors."
+      constructs: "An encryption scheme with perfect correctness, eliminating those decryption errors."

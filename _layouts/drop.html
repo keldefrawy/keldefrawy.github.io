@@ -1,0 +1,16 @@
+---
+layout: frontier
+---
+<article class="analysis">
+  <header class="article-top">
+    <a class="back" href="{{ '/frontier-drops/' | relative_url }}">← Frontier Drops</a>
+    <div class="byline">
+      {% include frontier-lab.html lab=page.lab %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <a class="source" href="{{ page.source }}">Source ↗</a>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.lead %}<p>{{ page.lead | escape }}</p>{% endif %}
+  </header>
+  {{ content }}
+</article>

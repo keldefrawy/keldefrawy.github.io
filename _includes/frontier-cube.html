@@ -1,0 +1,41 @@
+<figure class="frontier-cube" aria-label="Covering the corners of a cube with planes">
+  <svg viewBox="0 0 352 306" role="img" aria-label="All eight corners of the unit cube are covered.">
+    <g fill="none" stroke="#68675f" stroke-width="1.5">
+      <path d="M63 246L194 188 288 217M194 188V29" stroke-dasharray="5 4" />
+      <path d="M63 87L194 29 288 58V217L157 275 63 246ZM63 87L157 116 288 58M157 116V275" />
+    </g>
+    <g fill="currentColor" fill-opacity=".19" stroke="currentColor" stroke-width="2.4">
+      <path class="cube-base" d="M63 246L194 188 288 217 157 275Z" />
+      <path class="cube-diagonal" d="M63 246V87L288 58V217Z" />
+      <path class="cube-slice" d="M194 29L157 116 288 217Z" />
+    </g>
+    <g class="cube-corners">
+      <g transform="translate(63 246)"><circle r="7" /><text x="-33" y="5">(0,0,0)</text></g>
+      <g transform="translate(63 87)"><circle r="7" /><text x="-33" y="5">(0,0,1)</text></g>
+      <g transform="translate(194 188)"><circle r="7" /><text y="24">(0,1,0)</text></g>
+      <g transform="translate(194 29)"><circle r="7" /><text y="-14">(0,1,1)</text></g>
+      <g transform="translate(157 275)"><circle r="7" /><text y="24">(1,0,0)</text></g>
+      <g transform="translate(157 116)"><circle r="7" /><text x="-37" y="12">(1,0,1)</text></g>
+      <g transform="translate(288 217)"><circle r="7" /><text x="33" y="5">(1,1,0)</text></g>
+      <g transform="translate(288 58)"><circle r="7" /><text x="33" y="5">(1,1,1)</text></g>
+    </g>
+  </svg>
+  <div>
+    <fieldset disabled>
+      <legend>Show Planes</legend>
+      <label class="cube-diagonal">
+        <input type="checkbox" name="diagonal" checked aria-label="x equals y">
+        <span>x = y</span>
+      </label>
+      <label class="cube-base">
+        <input type="checkbox" name="base" checked aria-label="z equals zero">
+        <span>z = 0</span>
+      </label>
+      <label class="cube-slice">
+        <input type="checkbox" name="slice" checked aria-label="x plus y plus z equals two">
+        <span>x + y + z = 2</span>
+      </label>
+    </fieldset>
+    <div class="cube-status" role="status">8 of 8 corners covered.</div>
+  </div>
+</figure>

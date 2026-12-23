@@ -1,0 +1,162 @@
+<!-- The essays remain ordinary fragment destinations without JavaScript. -->
+{% assign reading_index = site.data.crypto_readings %}
+{% for group in site.data.crypto_note_groups %}
+  {% assign reading_index = reading_index | concat: group.notes %}
+{% endfor %}
+<div id="readings">
+  {% for note in site.data.crypto_readings %}
+  <section class="reading" id="read-{{ note.id }}" aria-labelledby="reading-title-{{ note.id }}">
+    <div class="reading-type">Note {{ note.id | prepend: '00' | slice: -3, 3 }} · {{ note.category }}</div>
+    <h2 id="reading-title-{{ note.id }}">{{ note.title }}</h2>
+    {% case note.id %}
+    {% when 18 %}
+    <p>I wanted to understand the role of the function in the title of <em>Public-Key Encryption from Three XORs and an AND Gate</em>. Figure 1 separates what the encryption scheme computes from what the argument uses to justify it.</p>
+    <dl class="feature-steps">
+      <div><dt>Assumption</dt><dd>The paper assumes that a particular version of Goldreich’s function is one-way. Each output bit depends on five input bits.</dd></div>
+      <div><dt>Intermediate Result</dt><dd>Under that assumption, the paper derives a restricted form of program obfuscation. The program’s representation changes while its output stays the same.</dd></div>
+      <div><dt>Construction</dt><dd>The public key contains obfuscated programs. The scheme itself never evaluates Goldreich’s function.</dd></div>
+    </dl>
+    <p>I read the two implications in Theorem 1.1 separately. The encryption result uses the restricted obfuscator. The paper assumes more for its separate claim about indistinguishability obfuscation for general circuits. In <a href="#read-33">Note 033</a>, a restricted obfuscator is already part of the premise.</p>
+    <h3>What the Formal Statement Covers</h3>
+    <p>Appendix A.1 describes the main Lean statement as an existence result. It gives no concrete key size. The paper describes the construction as impractical and explains on page 20 that some arguments and constants differ between the manuscript and the formal proof.</p>
+    <p>Sixteen other numbered READMEs link directly to this one, including the index in <a href="#note-17">Note 017</a>. I use those links to see how other notes refer to the construction.</p>
+    <a class="reading-map" href="{{ page.url | append: 'public-key-map/' | relative_url }}#note-18">Compare the 29 Public-Key Notes ↗</a>
+    {% when 192 %}
+    <p>A word equation asks whether strings can replace variables so that the two sides match. Here a length constraint is a linear equation in the lengths of the strings. There are algorithms for each problem separately.</p>
+    <p>I start with the paper’s first example. Can I put the same word <i>X</i> on either side of <b>ab</b> and get equal strings? Can <i>X</i> have odd length?</p>
+    <figure class="word-example">
+      <figcaption>Try a Word in <span>abX = Xab</span></figcaption>
+      <fieldset hidden>
+        <legend>Choose X</legend>
+        {% assign words = "empty,a,ab,aba,abab,aabb" | split: "," %}
+        {% for word in words %}
+        <label><input type="radio" name="trial-word" value="{% unless word == 'empty' %}{{ word }}{% endunless %}"{% if word == 'ab' %} checked{% endif %}><span>{{ word }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <div class="word-pair" aria-hidden="true">
+        <span>ab<b>ab</b></span><span class="word-relation">=</span><span><b>ab</b>ab</span>
+      </div>
+      <p role="status">The words match. X has length 2, which is even.</p>
+    </figure>
+    <p>Any solution of length at least two has to start with <b>ab</b>. Cross out that prefix on both sides and the shorter word solves the same equation. No single letter works, so I must end with the empty word. Every solution consists of copies of <b>ab</b>, and every length is even.</p>
+    <h3>What Changes in the General Problem?</h3>
+    <p>Theorem 1.1 concerns a single word equation over an alphabet of at least two letters, with a finite set of linear equations on the lengths. Each variable may occur at most once on each side. The paper reports that no algorithm can decide solvability for every such input.</p>
+    <p>Page 2 gives a useful comparison. For equations with that restriction, a decision procedure is known when the variables occur in the same order on both sides. The paper’s construction changes their order and uses many variables. The one-variable example above illustrates the constraint. It cannot establish the general result.</p>
+    <p>The paper credits Li with the same result even when each variable occurs exactly once on each side. It credits Gambhir with undecidability without the restriction on occurrences. I compare this with <a href="#read-191">Note 191</a>, where the size of the matrices and the number of matrices play different roles.</p>
+    {% when 191 %}
+    <p>Give me a finite collection of 2 × 2 integer matrices. Can I multiply some nonempty sequence of them, in any order and with repetitions, and get the zero matrix?</p>
+    <p>For example, take two projections. One keeps only the first coordinate and the other keeps only the second. Applying them in turn sends every vector to zero.</p>
+    <div class="vertex-walk" aria-label="First keep x, then project onto the y axis"><span>(x, y)</span> → <span>(x, 0)</span> → <span>(0, 0)</span></div>
+    <p>I can check a proposed product by multiplication. A decision procedure would also have to return an answer whenever no such product exists.</p>
+    <p>Theorem 1.1 fixes a finite set of integer matrices of positive determinant. It reports that, even with this set fixed, the question is undecidable when the input is one additional rank-one matrix. The paper credits Quartz and coauthors with a different proof.</p>
+    <p>The dimensions are 2 × 2. The number of matrices matters separately. Section 3 cites a decision procedure for a set of two matrices.</p>
+    {% when 218 %}
+    <p>Two opposite faces cover all eight corners of a cube. Why would I ever need a third plane? The word <em>essential</em> changes the question. Every coordinate must occur in at least one plane equation, and each plane must cover a corner that no other plane covers.</p>
+    <p>My two faces, <i>x</i> = 0 and <i>x</i> = 1, ignore both <i>y</i> and <i>z</i>. I’ve drawn Linial and Radhakrishnan’s construction in three dimensions. Try removing any plane.</p>
+    {% include frontier-cube.html %}
+    <p>For an essential cover of the vertices of the <i>n</i>-dimensional cube, Theorem 1.1 gives a minimum of <strong>⌈<i>n</i>/2⌉ + 1</strong> real hyperplanes for <i>n</i> ≥ 1. The picture illustrates the construction for <i>n</i> = 3.</p>
+    <h3>How the Two Papers Connect</h3>
+    <p>I followed the citation to <a href="#read-214">Note 214</a> on assigning weights to graph edges. A cube vertex is also a choice from lists, one value from {0, 1} for each coordinate. In both problems I can ask whether a choice exists that avoids every forbidden equality.</p>
+    <p>Lemma 2.1 uses the contrapositive of the counting criterion in Theorem 1.2 of Note 214. The edge-weighting result and the cube bound are separate applications of that criterion.</p>
+    {% when 14 %}
+    <p>I separate two questions when reading the standards library. Does a formal definition capture what the standard says? Which properties of the resulting definition have been proved?</p>
+    <figure class="doc-count">
+      <figcaption>88 Documents in the Standards Catalog</figcaption>
+      <div aria-hidden="true"><i></i><i></i><i></i></div>
+      <p><b>55</b> RFCs <b>31</b> NIST documents <b>2</b> Other sources</p>
+    </figure>
+    <p>The other two sources are SEC 1 and part of X.690. The <a href="{{ page.snapshot | replace: '/tree/', '/blob/' }}/notes/{{ note.folder }}/DOCUMENTS.md#evidence">evidence table</a> lists 5,536 clauses. It classifies 2,833 as defined or proved, 1,514 as guidance, 950 as covered elsewhere and 239 as omitted. An omission in that table is a documented limit on coverage.</p>
+    <p>The authors distinguish proofs about the Lean definitions from evidence for the translation itself. They compare the definitions with other specifications and test them against published examples. Two translations can still share the same interpretation.</p>
+    <p>I haven’t identified a false theorem here. For an example of what can change in a summary, see <a href="#read-215">Note 215</a>. The original paper specifies an odd modulus. The catalog summary left out that condition.</p>
+    {% when 15 %}
+    <p>I’d check this model before citing a result about machine code. Six projects use it to specify what happens when a processor executes an instruction.</p>
+    <figure class="model-uses">
+      <figcaption>Note 015 · Processor Model</figcaption>
+      <div>{% assign consumers = "1,2,3,4,7,16" | split: "," %}{% for n in consumers %}<a href="#note-{{ n }}" aria-label="Note {{ n | prepend: '00' | slice: -3, 3 }} on the Map">{{ n | prepend: '00' | slice: -3, 3 }}</a>{% endfor %}</div>
+    </figure>
+    <h3>From Code to Hardware</h3>
+    <dl class="feature-steps">
+      <div><dt>Proved Under Assumptions</dt><dd>For covered instructions, the authors relate execution of the bytes to their versions of the Sail architecture models, subject to the system and memory assumptions.</dd></div>
+      <div><dt>Tested on Processors</dt><dd>The authors report comparisons on physical processors. Applying the model to a particular processor still requires trusting that the model describes it.</dd></div>
+      <div><dt>Timing Assumption</dt><dd>The report assumes that execution time depends only on the events visible to the specified observer.</dd></div>
+    </dl>
+    <p>The map records four model references. The README names six projects. For example, <a href="{{ page.snapshot | replace: '/tree/', '/blob/' }}/notes/000016-fast-hash-to-group-p384-p521/lean/lakefile.toml#L9-L11">Note 016’s package file</a> records the dependency directly. I use <a href="#read-7">Note 007</a> to see how the model enters a claim about a specific binary.</p>
+    {% when 7 %}
+    <p>When I read “verified ML-DSA,” I want to know which code and what specification. The authors report Lean proofs for ML-DSA-44, ML-DSA-65 and ML-DSA-87 machine code on x86-64 and AArch64.</p>
+    <dl class="feature-steps">
+      <div><dt><a href="#read-14">Note 014</a></dt><dd>What outputs and uses of randomness does the formal specification allow?</dd></div>
+      <div><dt><a href="#read-15">Note 015</a></dt><dd>What does executing the binary mean in the processor model?</dd></div>
+      <div><dt>Note 007</dt><dd>The reported proof connects this code, under that model, to that specification.</dd></div>
+    </dl>
+    <p>Before transferring that conclusion to a particular build, I’d match the binary and the machine assumptions. The algorithm’s name alone doesn’t identify either one.</p>
+    {% when 214 %}
+    <p>I start with a triangle. Give each edge a weight from its own list and add the two weights meeting at each vertex. Can I make the sums at adjacent vertices differ?</p>
+    {% include frontier-triangle.html %}
+    <p>With the starting weights, change AB to 2. A and C now both total 5. Both sums include CA, so A and C tie exactly when AB and BC have the same weight.</p>
+    <p>Of the 27 choices in this example, 21 work. Theorem 1.1 concerns every finite simple graph without an isolated edge. Each edge gets its own set of three real numbers. The statement even allows an initial value at each vertex, which I’ve set to zero here.</p>
+    <p>On page 2 the paper states a counting criterion for choices from lists. <a href="#read-218">Note 218</a> applies that criterion to the coordinates of a cube vertex.</p>
+    {% when 215 %}
+    <p>Corollary 1.2 uses a modulus of the form <i>m</i> = 2<i>k</i> + 1 for <i>k</i> ≥ 1. For these <strong>odd</strong> values of <i>m</i>, the paper states that edge-connectivity of at least 2<i>m</i> guarantees a strongly connected orientation with equal incoming and outgoing counts modulo <i>m</i> at every vertex.</p>
+    <p>The catalog summary omitted “odd.” I restored it on the map. To see why it matters, try an even modulus.</p>
+    {% include orientation-example.html %}
+    <p>Take <i>m</i> = 4. In the complete graph on ten vertices, a cut separating <i>s</i> vertices from the rest crosses <i>s</i>(10 − <i>s</i>) edges. The smallest nontrivial cut has 9 edges, more than the required 8.</p>
+    <p>Every vertex has nine incident edges. Direct <i>k</i> of them outward and the difference is <i>k</i> − (9 − <i>k</i>) = 2<i>k</i> − 9. It’s odd for every slider position. A multiple of four must be even.</p>
+    <p>This example rules out the broader paraphrase. It falls outside the hypotheses of the paper’s corollary.</p>
+    {% when 219 %}
+    <p>I use a cube to picture the question. Going from (0, 0, 0) to (1, 1, 1) along edges takes at least three steps because each step changes one coordinate. Changing them one at a time gives a route of length three.</p>
+    <div class="vertex-walk" aria-label="A three-step path between opposite corners"><span>000</span> → <span>100</span> → <span>110</span> → <span>111</span></div>
+    <p>Theorem 1.1 concerns pointed polyhedra in dimension <i>d</i> with at most <i>n</i> facets. It gives an upper bound of <i>n</i><sup>O(√log <i>d</i>)</sup> on the longest shortest path along edges, for <i>n</i> ≥ <i>d</i> ≥ 2.</p>
+    <p>I would read the asymptotic comparison alongside Section 9.1. For <i>n</i> = 2<i>d</i>, the authors estimate that their bound first improves on Todd’s formula at a value of log₂ <i>d</i> just above 1,200. The existence of short paths also leaves open how a simplex algorithm would choose its next edge.</p>
+    {% endcase %}
+    <div class="reading-links">
+      {% if note.paper %}
+      {% assign pdf = page.snapshot | replace: 'github.com', 'raw.githubusercontent.com' | replace: '/tree/', '/' | append: '/notes/' | append: note.folder | append: '/' | append: note.paper %}
+      <a href="{{ pdf }}#page={{ note.page }}">Paper · {{ note.reference }} ↗</a>
+      {% if note.id == 18 %}<a href="{{ pdf }}#page=241">Appendix A.1, p. 241 ↗</a>{% endif %}
+      {% else %}
+      <a href="{{ page.snapshot | replace: '/tree/', '/blob/' }}/notes/{{ note.folder }}/{{ note.document }}">Report · {{ note.reference }} ↗</a>
+      {% endif %}
+      <a href="#note-{{ note.id }}">View on the Map</a>
+      <a href="{{ page.snapshot }}/notes/{{ note.folder }}">Original Note ↗</a>
+    </div>
+    <h3>Where I’d Go Next</h3>
+    <div class="reading-links">
+      {% for next_id in note.related %}{% assign next_note = reading_index | where: 'id', next_id | first %}
+      <a href="#read-{{ next_id }}">{{ next_id | prepend: '00' | slice: -3, 3 }} · {{ next_note.title | default: next_note.label | escape }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  {% for group in site.data.crypto_note_groups %}
+  {% for item in group.notes %}
+  {% unless item.id == 18 %}
+  <section class="reading" id="read-{{ item.id }}" aria-labelledby="reading-title-{{ item.id }}">
+    <div class="reading-type">Note {{ item.id | prepend: '00' | slice: -3, 3 }} · Public-Key Constructions</div>
+    <h2 id="reading-title-{{ item.id }}">{{ item.label | escape }}</h2>
+    <dl class="feature-steps">
+      <div><dt>Assumption or Model</dt><dd>{{ item.assumes | escape }}</dd></div>
+      <div><dt>Reported Result</dt><dd>{{ item.constructs | escape }}</dd></div>
+    </dl>
+    <h3>{{ group.title | escape }}</h3>
+    <p>{{ group.text | escape }}</p>
+    <div class="reading-links">
+      <a href="#note-{{ item.id }}">View on the Full Map</a>
+      <a href="{{ page.url | append: 'public-key-map/' | relative_url }}#note-{{ item.id }}">Compare the 29 Public-Key Notes ↗</a>
+    </div>
+    <h3>In This Group</h3>
+    <div class="reading-links">
+      {% for sibling in group.notes %}{% unless sibling.id == item.id %}
+      <a href="#read-{{ sibling.id }}">{{ sibling.id | prepend: '00' | slice: -3, 3 }} · {{ sibling.label | escape }}</a>
+      {% endunless %}{% endfor %}
+    </div>
+  </section>
+  {% endunless %}
+  {% endfor %}
+  {% endfor %}
+</div>
+<dialog id="note-reader" aria-label="Note Analysis">
+  <div class="reader-bar">
+    <button type="button" class="reader-back">← Back</button>
+    <button type="button" class="reader-close" aria-label="Close Note">Close <span aria-hidden="true">×</span></button>
+  </div>
+</dialog>

@@ -1,0 +1,13 @@
+<div class="construction-groups">
+  {% for group in site.data.crypto_note_groups %}
+  <details id="pke-group-{{ forloop.index }}"{% if forloop.first %} open{% endif %}>
+    <summary>{{ group.title | escape }} <span>{{ group.notes.size }} notes</span></summary>
+    <p>{{ group.text | escape }}</p>
+    <div class="construction-links">
+      {% for item in group.notes %}
+      <a href="#read-{{ item.id }}" data-note="{{ item.id }}"><b>{{ item.id | prepend: '00' | slice: -3, 3 }}</b> {{ item.label | escape }}</a>
+      {% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+</div>

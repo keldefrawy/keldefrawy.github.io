@@ -1,0 +1,47 @@
+<section class="picks" aria-labelledby="readings-heading">
+  {% for note in site.data.crypto_readings limit:4 %}
+  <a class="pick" href="#read-{{ note.id }}" data-read-note="{{ note.id }}">
+    <span class="pick-art">
+      <svg viewBox="0 0 148 82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+        {% case note.id %}
+        {% when 18 %}
+        <path d="M16 9C52 9 38 41 65 41M16 25C48 25 37 41 65 41M16 41H65M16 57C48 57 37 41 65 41M16 73C52 73 38 41 65 41M72 41H129"/>
+        <g fill="currentColor"><circle cx="16" cy="9" r="4"/><circle cx="16" cy="25" r="4"/><circle cx="16" cy="41" r="4"/><circle cx="16" cy="57" r="4"/><circle cx="16" cy="73" r="4"/><circle cx="129" cy="41" r="5"/></g>
+        <circle cx="75" cy="41" r="18" fill="white"/><path d="M68 50C77 51 69 28 81 32M69 39H80" stroke-width="2.5"/>
+        {% when 192 %}
+        <g fill="white">
+          <rect x="23" y="8" width="52" height="28" rx="5"/><rect x="73" y="46" width="52" height="28" rx="5"/>
+        </g>
+        <g fill="currentColor" fill-opacity=".14">
+          <rect x="79" y="8" width="46" height="28" rx="5"/><rect x="23" y="46" width="46" height="28" rx="5"/>
+        </g>
+        <g text-anchor="middle" fill="currentColor" stroke="none" font-size="20" font-family="monospace">
+          <text x="49" y="28">ab</text><text x="102" y="29">X</text>
+          <text x="46" y="67">X</text><text x="99" y="66">ab</text>
+        </g>
+        {% when 14 %}
+        <path d="M37 12H81L94 25V70H37ZM81 12V25H94" fill="white"/>
+        <path d="M47 26H68M47 35H83M47 44H83M47 53H76M47 62H66"/>
+        <circle cx="90" cy="43" r="18" fill="white" stroke-width="2.5"/>
+        <path d="M103 56 119 72" stroke-width="5"/><path d="M79 41H100M79 47H95" stroke-width="3"/>
+        {% when 15 %}
+        <g fill="white"><rect x="51" y="17" width="46" height="46" rx="6"/><rect x="62" y="28" width="24" height="24" rx="3" fill="currentColor" fill-opacity=".16"/></g>
+        <path d="M60 10V17M74 10V17M88 10V17M60 63V70M74 63V70M88 63V70M51 40H17M97 40H131M51 28H35L23 16M51 52H35L23 64M97 28H113L125 16M97 52H113L125 64"/>
+        <g fill="currentColor"><circle cx="17" cy="40" r="4"/><circle cx="23" cy="16" r="4"/><circle cx="23" cy="64" r="4"/><circle cx="131" cy="40" r="4"/><circle cx="125" cy="16" r="4"/><circle cx="125" cy="64" r="4"/></g>
+        {% endcase %}
+      </svg>
+    </span>
+    <span class="pick-category">{{ note.category }}</span>
+    <strong>{{ note.title }}</strong>
+    <span class="pick-reason">{{ note.reason }}</span>
+    <span class="pick-link">Note {{ note.id | prepend: '00' | slice: -3, 3 }} · {% if note.paper %}Paper{% else %}Technical Report{% endif %} <span aria-hidden="true">→</span></span>
+  </a>
+  {% endfor %}
+</section>
+<nav class="essay-nav" aria-label="In This Article">
+  <a href="#map">Interactive Map</a>
+  <a href="#more-notes">More Notes</a>
+  <a href="#public-key-constructions">Public-Key Constructions</a>
+  <a href="#pqc-forum">PQC Forum</a>
+  <a href="#sources">Sources</a>
+</nav>

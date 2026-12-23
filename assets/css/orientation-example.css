@@ -1,0 +1,79 @@
+.orientation-example {
+  --outgoing: #0969da;
+  --incoming: #bd4b19;
+  container-type: inline-size;
+  margin-block: 1rem;
+  padding: 14px;
+  color: #24292f;
+  background: #f6faff;
+  border: 1px solid #cfe1f6;
+  border-radius: 12px;
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.orientation-example figcaption {
+  color: #0550ae;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+.orientation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.orientation-grid svg {
+  display: block;
+  justify-self: center;
+  width: min(100%, 210px);
+  height: auto;
+}
+.orientation-spokes g { color: var(--incoming); }
+.orientation-spokes .outgoing { color: var(--outgoing); }
+.orientation-controls {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.orientation-controls label { font-weight: 600; }
+#orientation-count {
+  display: block;
+  appearance: auto;
+  accent-color: var(--outgoing);
+  width: 100%;
+  height: 32px;
+  margin: 2px 0;
+  cursor: pointer;
+}
+.orientation-example output { display: block; }
+.orientation-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  color: var(--outgoing);
+  font-weight: 600;
+}
+.orientation-counts span + span {
+  border-left: 1px solid #cfe1f6;
+  color: var(--incoming);
+}
+.orientation-counts b { display: block; font-size: 21px; }
+.orientation-difference {
+  display: block;
+  border-top: 1px solid #cfe1f6;
+  margin-top: 8px;
+  padding-top: 8px;
+  font-weight: 600;
+}
+.orientation-equation {
+  display: block;
+  font: 22px/1.4 Georgia, serif;
+}
+#orientation-rule { color: #465566; text-wrap: balance; }
+@container (min-width: 420px) {
+  .orientation-grid {
+    grid-template-columns: 45fr 55fr;
+    gap: 16px;
+  }
+  .orientation-grid svg { width: min(100%, 240px); }
+}

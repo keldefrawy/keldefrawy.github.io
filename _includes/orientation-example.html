@@ -1,0 +1,24 @@
+<figure class="orientation-example" aria-labelledby="orientation-caption">
+  <figcaption id="orientation-caption">Complete Graph K<sub>10</sub> · <i>m</i> = 4</figcaption>
+  <div class="orientation-grid">
+    <svg viewBox="-110 -110 220 216" role="img" aria-label="Vertex v has nine incident edges.">
+      <g class="orientation-background" stroke="#c9d7e6" stroke-width="1"></g>
+      <g class="orientation-spokes"></g>
+      <circle r="16" fill="#0550ae" stroke="white" stroke-width="2"></circle>
+      <text text-anchor="middle" y="6" fill="white" font-family="Georgia, serif" font-size="22" font-style="italic">v</text>
+    </svg>
+    <div class="orientation-controls">
+      <label for="orientation-count">Outgoing Edges at <i>v</i> (<i>k</i>)</label>
+      <input type="range" id="orientation-count" min="0" max="9" step="1" value="4" aria-describedby="orientation-rule">
+      <output for="orientation-count" aria-live="polite" aria-atomic="true">
+        <span class="orientation-counts">
+          <span>Outgoing <b data-outgoing>4</b></span>
+          <span>Incoming <b data-incoming>5</b></span>
+        </span>
+        <span class="orientation-difference">Difference</span>
+        <span class="orientation-equation">2<i>k</i> − 9 = <b data-difference>−1</b></span>
+      </output>
+      <span id="orientation-rule">Always odd. Never divisible by 4.</span>
+    </div>
+  </div>
+</figure>

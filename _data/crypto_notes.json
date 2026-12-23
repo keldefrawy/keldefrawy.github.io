@@ -1,0 +1,2006 @@
+[
+  {
+    "area": "Applied cryptography",
+    "topics": [
+      {
+        "name": "Digital signatures",
+        "about": "Digital signatures let others check who signed a message. Some of these notes ask how several parties can sign together.",
+        "notes": [
+          {
+            "id": 1,
+            "title": "Threshold ML-DSA",
+            "files": 110162,
+            "lean": 89618,
+            "pdf": 0,
+            "svg": 550
+          },
+          {
+            "id": 6,
+            "title": "FAEST signatures",
+            "files": 1905,
+            "lean": 1190,
+            "pdf": 3,
+            "svg": 0
+          },
+          {
+            "id": 7,
+            "title": "Verified ML-DSA",
+            "files": 1563,
+            "lean": 1349,
+            "pdf": 1,
+            "svg": 0,
+            "slug": "verified-ml-dsa",
+            "summary": "The note reports a Lean proof about ML-DSA machine code for x86-64 and AArch64. The proof refers to both a mathematical specification and a processor model.",
+            "cites": [
+              14,
+              15
+            ]
+          },
+          {
+            "id": 8,
+            "title": "Threshold signatures and MPC-in-the-head",
+            "files": 577,
+            "lean": 324,
+            "pdf": 1,
+            "svg": 0
+          }
+        ]
+      },
+      {
+        "name": "Implementation",
+        "about": "These entries concern the programs and processors used to run cryptographic operations.",
+        "notes": [
+          {
+            "id": 2,
+            "title": "P-521 and P-384 implementations",
+            "files": 12405,
+            "lean": 4823,
+            "pdf": 0,
+            "svg": 83
+          },
+          {
+            "id": 3,
+            "title": "ML-KEM and ML-DSA implementations",
+            "files": 3562,
+            "lean": 2767,
+            "pdf": 0,
+            "svg": 1
+          },
+          {
+            "id": 4,
+            "title": "FrodoKEM implementation",
+            "files": 967,
+            "lean": 473,
+            "pdf": 0,
+            "svg": 0
+          },
+          {
+            "id": 14,
+            "title": "Cryptography standards",
+            "files": 3444,
+            "lean": 1126,
+            "pdf": 0,
+            "svg": 1,
+            "slug": "standards",
+            "summary": "This entry provides definitions from the cryptography standards. Note 007 uses them to specify what the signature code should compute."
+          },
+          {
+            "id": 15,
+            "title": "Processor models",
+            "files": 473,
+            "lean": 396,
+            "pdf": 0,
+            "svg": 0,
+            "slug": "processor-model",
+            "summary": "This entry describes the processor model. Note 007 uses it to give a precise meaning to running the instructions in a binary."
+          },
+          {
+            "id": 16,
+            "title": "Hashing to groups on P-384 and P-521",
+            "files": 468,
+            "lean": 261,
+            "pdf": 0,
+            "svg": 5
+          }
+        ]
+      },
+      {
+        "name": "Applications",
+        "about": "These notes place cryptographic tools in the context of deployed systems, identity checks and private interactions.",
+        "notes": [
+          {
+            "id": 5,
+            "title": "Post-quantum oblivious pseudorandom functions",
+            "files": 4902,
+            "lean": 4036,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 9,
+            "title": "Hash-based password-protected secret sharing",
+            "files": 121,
+            "lean": 68,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 11,
+            "title": "Bitcoin upgrade discussion",
+            "files": 322,
+            "lean": 76,
+            "pdf": 0,
+            "svg": 10
+          },
+          {
+            "id": 12,
+            "title": "Post-quantum Zcash",
+            "files": 22333,
+            "lean": 9659,
+            "pdf": 0,
+            "svg": 36
+          },
+          {
+            "id": 13,
+            "title": "Post-quantum verifiable random functions",
+            "files": 4434,
+            "lean": 3531,
+            "pdf": 0,
+            "svg": 1
+          },
+          {
+            "id": 222,
+            "title": "Security games and VCVio",
+            "files": 227,
+            "lean": 200,
+            "pdf": 0,
+            "svg": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Encryption & keys",
+    "topics": [
+      {
+        "name": "Public-key encryption",
+        "about": "Public-key encryption separates the ability to encrypt a message from the ability to read it. These notes explore different settings for that separation.",
+        "notes": [
+          {
+            "id": 17,
+            "title": "Index of encryption and complexity notes",
+            "files": 1582,
+            "lean": 1561,
+            "pdf": 0,
+            "svg": 0
+          },
+          {
+            "id": 18,
+            "title": "Public-Key Encryption from Three XORs and an AND Gate",
+            "slug": "pke-from-three-xors",
+            "summary": "The authors report a conditional construction of public-key encryption from a specific Goldreich function. They derive a restricted form of obfuscation along the way.",
+            "files": 939,
+            "lean": 893,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 19,
+            "title": "Minicrypt and public-key cryptography",
+            "files": 181,
+            "lean": 153,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 20,
+            "title": "Unconditional public-key encryption",
+            "files": 109,
+            "lean": 78,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 23,
+            "title": "Public-key encryption and shallow ciphers",
+            "summary": "The starting point is a family of block ciphers with shallow circuits. The proposal depends on specific size and security conditions on that family.",
+            "files": 103,
+            "lean": 80,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 29,
+            "title": "Public-key encryption and noisy 3-XOR",
+            "summary": "The proposal starts with noisy XOR equations on three variables. The noise rate stays constant as the problem size grows.",
+            "files": 105,
+            "lean": 77,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 31,
+            "title": "Public-key encryption and Goldreich’s construction",
+            "summary": "The authors revisit the Goldreich construction in Note 018 and change how many output bits they require relative to the input length.",
+            "files": 123,
+            "lean": 88,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 32,
+            "title": "Public-key encryption and systems of equations",
+            "summary": "Each equation involves three variables. Note 029 uses XOR, while here the variables take values in a larger field.",
+            "files": 82,
+            "lean": 64,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 33,
+            "title": "Public-key encryption and obfuscation",
+            "summary": "The authors start with a one-way function and a restricted obfuscator for short inputs. In Note 018 the authors derive the obfuscation they use.",
+            "files": 98,
+            "lean": 74,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 34,
+            "title": "Uniform three-XOR encryption",
+            "summary": "This version of the Goldreich construction asks for a uniform formulation. The algorithms receive no separate advice string for each input length.",
+            "files": 265,
+            "lean": 232,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 38,
+            "title": "Substitution–permutation networks and encryption",
+            "summary": "The starting point is a block cipher built from layers of substitutions and permutations. The authors ask which assumptions about that family could support public-key encryption.",
+            "files": 158,
+            "lean": 117,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 39,
+            "title": "Circular shallow ciphers",
+            "summary": "The premise includes circular security for a shallow cipher. The distinctive case is a cipher encrypting its own key.",
+            "files": 83,
+            "lean": 57,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 40,
+            "title": "Public-key encryption and CBC-MAC",
+            "summary": "This note concerns a particular CBC-MAC family with a large secret substitution table. The public-key claim is specific to that setting.",
+            "files": 103,
+            "lean": 81,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 41,
+            "title": "Public-key encryption and S-box rounds",
+            "summary": "The paper revisits the secret substitution tables of Note 040. Its abstract qualifies which round counts the assumption covers.",
+            "files": 115,
+            "lean": 94,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 42,
+            "title": "Public-key encryption and modular functions",
+            "summary": "The authors start from a keyed function that combines arithmetic modulo two and modulo three. The premise concerns that particular function.",
+            "files": 94,
+            "lean": 70,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 45,
+            "title": "Public-key encryption and white-box models",
+            "summary": "The starting point is a program that hides its key under stated limits on information leakage. The leakage model is part of the premise.",
+            "files": 121,
+            "lean": 99,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 90,
+            "title": "Exploratory public-key designs",
+            "files": 45,
+            "lean": 13,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 132,
+            "title": "Correctness in public-key encryption",
+            "summary": "The goal is perfect correctness. The starting scheme can occasionally produce decryption errors, and the authors seek a scheme that removes them.",
+            "files": 88,
+            "lean": 66,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Key exchange",
+        "about": "Two parties want to end a conversation with the same private key. These entries vary the model of communication and the resources available.",
+        "notes": [
+          {
+            "id": 26,
+            "title": "Ephemeral exchange and code equivalence",
+            "files": 387,
+            "lean": 287,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 27,
+            "title": "Ephemeral exchange and memory",
+            "files": 198,
+            "lean": 112,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 47,
+            "title": "Key agreement and codes",
+            "files": 274,
+            "lean": 246,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 48,
+            "title": "Key agreement and tensor isomorphism",
+            "files": 82,
+            "lean": 51,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 50,
+            "title": "Composable keys",
+            "files": 141,
+            "lean": 118,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 51,
+            "title": "Key agreement and symmetric actions",
+            "files": 133,
+            "lean": 105,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 52,
+            "title": "One-way actions",
+            "files": 152,
+            "lean": 133,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 64,
+            "title": "Key agreement and planted clique",
+            "files": 251,
+            "lean": 224,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 77,
+            "title": "Key agreement and triangle detection",
+            "files": 126,
+            "lean": 100,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 78,
+            "title": "Key agreement and logarithmic depth",
+            "files": 99,
+            "lean": 77,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 82,
+            "title": "Key agreement and memory",
+            "files": 91,
+            "lean": 67,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 85,
+            "title": "Key agreement and garbling",
+            "files": 153,
+            "lean": 134,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 88,
+            "title": "Unconditional key agreement",
+            "files": 275,
+            "lean": 205,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 134,
+            "title": "One-way functions and key agreement",
+            "files": 123,
+            "lean": 97,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 136,
+            "title": "Non-interactive key exchange",
+            "files": 67,
+            "lean": 46,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Encapsulation",
+        "about": "Key encapsulation packages a fresh secret so that only the intended recipient should be able to recover it.",
+        "notes": [
+          {
+            "id": 21,
+            "title": "ShannonKEM and random codes",
+            "files": 709,
+            "lean": 547,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 24,
+            "title": "EitherKEM",
+            "files": 168,
+            "lean": 108,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 25,
+            "title": "Key encapsulation and LPN",
+            "files": 252,
+            "lean": 172,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 28,
+            "title": "Ephemeral encapsulation and code equivalence",
+            "files": 251,
+            "lean": 171,
+            "pdf": 1,
+            "svg": 3
+          },
+          {
+            "id": 59,
+            "title": "Single-instance LWE encapsulation",
+            "files": 72,
+            "lean": 51,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 92,
+            "title": "Encapsulation size",
+            "files": 88,
+            "lean": 62,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Encryption and complexity",
+        "about": "These notes connect encryption to questions from theoretical computer science about computational resources.",
+        "notes": [
+          {
+            "id": 30,
+            "title": "Homomorphic encryption and LPN",
+            "summary": "The authors seek to support computation on encrypted data up to a chosen depth. They start from an assumption about sparse learning parity with noise.",
+            "files": 58,
+            "lean": 37,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 43,
+            "title": "Variable-density LPN and encryption",
+            "summary": "The proposal uses learning parity with noise in a setting where density can vary. Note 070 studies a sparse version with a different input model.",
+            "files": 63,
+            "lean": 45,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 49,
+            "title": "Public-key encryption and code equivalence",
+            "summary": "The proposal starts from code equivalence over large fields. Note 072 considers a worst-case formulation of code equivalence.",
+            "files": 97,
+            "lean": 69,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 53,
+            "title": "Public-key encryption and LPN",
+            "summary": "The authors study how the range of noise rates enters a construction of public-key encryption from learning parity with noise.",
+            "files": 115,
+            "lean": 82,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 65,
+            "title": "Public-key encryption and planted XOR",
+            "summary": "The premise concerns a collection of XOR equations with a planted structure. Note 029 uses a different model involving noisy equations.",
+            "files": 139,
+            "lean": 103,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 66,
+            "title": "Public-key encryption and number partitioning",
+            "files": 110,
+            "lean": 89,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 67,
+            "title": "Oil and vinegar and public-key encryption",
+            "summary": "The authors ask whether a particular family of multivariate equations known as Oil and Vinegar can provide a premise for public-key encryption.",
+            "files": 89,
+            "lean": 69,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 68,
+            "title": "Public-key encryption and MinRank",
+            "summary": "The authors study a public-key construction based on MinRank, a problem about the rank of a matrix. Their formulation considers different target ranks.",
+            "files": 176,
+            "lean": 139,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 70,
+            "title": "Public-key encryption and sparse LPN",
+            "summary": "The authors separate two choices in their sparse parity model. The matrix can be a worst-case instance, while the errors are random.",
+            "files": 84,
+            "lean": 62,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 71,
+            "title": "Public-key encryption and bounded distance decoding",
+            "summary": "The proposal starts with a worst-case formulation of bounded-distance decoding on lattices. It is the lattice example in this group.",
+            "files": 106,
+            "lean": 84,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 72,
+            "title": "Public-key encryption and equivalence",
+            "summary": "This proposal uses a worst-case code-equivalence premise over very large prime fields. Compare the role of the field in Note 049.",
+            "files": 97,
+            "lean": 70,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 73,
+            "title": "Public-key encryption and DNF learning",
+            "summary": "The authors ask whether an assumption about learning Boolean formulas in disjunctive normal form from uniform examples suffices for public-key encryption.",
+            "files": 107,
+            "lean": 85,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 74,
+            "title": "Public-key encryption and 3-SAT",
+            "summary": "The starting point is an assumption about randomly generated Boolean formulas with three literals per clause. The choice of distribution is part of the premise.",
+            "files": 132,
+            "lean": 105,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 75,
+            "title": "Public-key encryption and circuit size",
+            "summary": "The authors connect public-key encryption with circuit minimization. The question starts from a truth table and concerns the size of circuits that compute it.",
+            "files": 119,
+            "lean": 93,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 87,
+            "title": "Public-key encryption and the quantum key model",
+            "files": 99,
+            "lean": 76,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 89,
+            "title": "Constant-depth encryption",
+            "summary": "The model limits the depth of the circuits under consideration. That restriction is essential to interpreting the scope of the claim.",
+            "files": 94,
+            "lean": 68,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Puzzles",
+        "about": "Merkle’s puzzles are a way to ask what work each participant in a key exchange has to do.",
+        "notes": [
+          {
+            "id": 76,
+            "title": "Merkle puzzles and graph problems",
+            "files": 148,
+            "lean": 121,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 81,
+            "title": "Quantum-secure Merkle puzzles",
+            "files": 83,
+            "lean": 61,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 83,
+            "title": "Merkle puzzles in the ideal cipher model",
+            "files": 67,
+            "lean": 41,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 84,
+            "title": "Merkle public keys",
+            "files": 48,
+            "lean": 28,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Foundations",
+    "topics": [
+      {
+        "name": "Codes and learning",
+        "about": "These entries share terminology from error correction and learning from noisy data. The map makes no claim about equivalence between the problems.",
+        "notes": [
+          {
+            "id": 35,
+            "title": "Sparse learning parity with noise",
+            "files": 97,
+            "lean": 76,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 36,
+            "title": "Goldreich’s construction and sparse LPN",
+            "files": 57,
+            "lean": 39,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 37,
+            "title": "Dual distance",
+            "files": 84,
+            "lean": 60,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 44,
+            "title": "Decoding and ciphers",
+            "files": 156,
+            "lean": 127,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 46,
+            "title": "Code equivalence",
+            "files": 162,
+            "lean": 139,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 54,
+            "title": "Nash equilibria and LPN",
+            "files": 77,
+            "lean": 53,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 55,
+            "title": "LPN and LWE",
+            "files": 132,
+            "lean": 104,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 56,
+            "title": "Decoding and LWE",
+            "files": 180,
+            "lean": 154,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 57,
+            "title": "Fixed codes",
+            "files": 185,
+            "lean": 152,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 58,
+            "title": "MinRank and LPN",
+            "files": 109,
+            "lean": 84,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 60,
+            "title": "Quantum decoding",
+            "files": 60,
+            "lean": 37,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 61,
+            "title": "Ring LPN",
+            "files": 75,
+            "lean": 53,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 62,
+            "title": "Learning with rounding",
+            "files": 58,
+            "lean": 35,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 63,
+            "title": "LPN and LWE toolkit",
+            "files": 121,
+            "lean": 98,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 69,
+            "title": "Worst-case decoding and LPN",
+            "files": 59,
+            "lean": 42,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 80,
+            "title": "Shortened codes",
+            "files": 99,
+            "lean": 74,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 91,
+            "title": "Monotone computation",
+            "files": 165,
+            "lean": 102,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 93,
+            "title": "Polynomial degrees",
+            "files": 126,
+            "lean": 95,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 138,
+            "title": "Permuted codes",
+            "files": 85,
+            "lean": 57,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Randomness and oracles",
+        "about": "Idealized random functions and permutations give researchers a reference point for describing randomness.",
+        "notes": [
+          {
+            "id": 79,
+            "title": "One-way functions and Max-Cut",
+            "files": 93,
+            "lean": 71,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 86,
+            "title": "Impagliazzo–Rudich and quantum parties",
+            "files": 73,
+            "lean": 51,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 94,
+            "title": "Quantum sponge model",
+            "files": 135,
+            "lean": 105,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 95,
+            "title": "Quantum collisions and memory",
+            "files": 140,
+            "lean": 111,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 97,
+            "title": "Shallow pseudorandom functions",
+            "files": 59,
+            "lean": 36,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 98,
+            "title": "Sums of permutations",
+            "files": 118,
+            "lean": 78,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 99,
+            "title": "XOR and oracle models",
+            "files": 56,
+            "lean": 35,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 100,
+            "title": "Collision bounds",
+            "files": 119,
+            "lean": 94,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 101,
+            "title": "Quantum advice",
+            "files": 75,
+            "lean": 57,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 102,
+            "title": "Functions and permutations",
+            "files": 67,
+            "lean": 43,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 103,
+            "title": "One-way-to-hiding lemma",
+            "files": 117,
+            "lean": 83,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 127,
+            "title": "Permutable pseudorandom permutations",
+            "files": 82,
+            "lean": 59,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 135,
+            "title": "Depth in the GGM construction",
+            "files": 56,
+            "lean": 38,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 137,
+            "title": "Collisions and NP-hardness",
+            "files": 52,
+            "lean": 28,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Permutations and ciphers",
+        "about": "A permutation rearranges a finite set. These notes concern mathematical models for building and describing such rearrangements.",
+        "notes": [
+          {
+            "id": 104,
+            "title": "Six-round Feistel networks",
+            "files": 146,
+            "lean": 99,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 105,
+            "title": "Luby–Rackoff bounds",
+            "files": 62,
+            "lean": 39,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 106,
+            "title": "Single-key alternating ciphers",
+            "files": 109,
+            "lean": 81,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 107,
+            "title": "Tweakable substitution–permutation networks",
+            "files": 78,
+            "lean": 53,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 108,
+            "title": "Mirror theorem",
+            "files": 62,
+            "lean": 41,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 109,
+            "title": "Quantum Feistel model",
+            "files": 290,
+            "lean": 259,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 110,
+            "title": "Quantum Luby–Rackoff model",
+            "files": 99,
+            "lean": 77,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 111,
+            "title": "Even–Mansour model",
+            "files": 131,
+            "lean": 108,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 112,
+            "title": "Quantum Feistel bounds",
+            "files": 81,
+            "lean": 56,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 113,
+            "title": "Independence in AES-like permutations",
+            "files": 134,
+            "lean": 104,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 114,
+            "title": "Independence and linear rounds",
+            "files": 125,
+            "lean": 101,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 116,
+            "title": "Pseudorandom permutations and LPN",
+            "files": 98,
+            "lean": 76,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 117,
+            "title": "Combining weak primitives",
+            "files": 126,
+            "lean": 104,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Private computation",
+    "topics": [
+      {
+        "name": "Secret sharing",
+        "about": "Secret sharing distributes pieces of a secret among participants. Which groups can reconstruct it, and how large must the pieces be?",
+        "notes": [
+          {
+            "id": 96,
+            "title": "Shamir sharing over prime fields",
+            "files": 126,
+            "lean": 87,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 118,
+            "title": "Secret sharing and share size",
+            "files": 59,
+            "lean": 31,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 119,
+            "title": "Low-degree dealers",
+            "files": 44,
+            "lean": 26,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 120,
+            "title": "Sharing long secrets",
+            "files": 45,
+            "lean": 24,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Secure computation",
+        "about": "Participants want a joint output while keeping their individual inputs private. These entries concern what resources they need.",
+        "notes": [
+          {
+            "id": 10,
+            "title": "A common framework",
+            "files": 878,
+            "lean": 834,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 121,
+            "title": "Perfect encodings",
+            "files": 112,
+            "lean": 89,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 122,
+            "title": "Private computation",
+            "files": 64,
+            "lean": 40,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 123,
+            "title": "Oblivious transfer combiners",
+            "files": 70,
+            "lean": 52,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 124,
+            "title": "Oblivious transfer and estimation",
+            "files": 120,
+            "lean": 89,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 125,
+            "title": "Secure function evaluation",
+            "files": 150,
+            "lean": 128,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 126,
+            "title": "Two-party computation and random oracles",
+            "files": 111,
+            "lean": 89,
+            "pdf": 1,
+            "svg": 0
+          }
+        ]
+      },
+      {
+        "name": "Obfuscation and privacy",
+        "about": "These topics ask how much information a program or interaction reveals about the data behind it.",
+        "notes": [
+          {
+            "id": 22,
+            "title": "Indistinguishability obfuscation and LPN",
+            "files": 77,
+            "lean": 49,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 128,
+            "title": "Lossy trapdoor functions",
+            "files": 152,
+            "lean": 126,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 129,
+            "title": "Deniable encryption",
+            "summary": "The authors ask for deniability in addition to encryption. Their stated starting points include obfuscation and one-way functions.",
+            "files": 44,
+            "lean": 23,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 130,
+            "title": "Virtual black-box obfuscation",
+            "files": 78,
+            "lean": 55,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 131,
+            "title": "Black-box hypothesis",
+            "files": 46,
+            "lean": 26,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 133,
+            "title": "Statistical difference in SZK",
+            "files": 76,
+            "lean": 52,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Complexity theory",
+    "topics": [
+      {
+        "name": "Circuit complexity",
+        "about": "A circuit computes a function using gates. Size counts gates, while depth counts the longest chain of dependent operations.",
+        "notes": [
+          {
+            "id": 115,
+            "title": "Reversible circuits",
+            "files": 39,
+            "lean": 23,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 139,
+            "title": "Circuit size for problems in P",
+            "files": 217,
+            "lean": 184,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 143,
+            "title": "Five gates per input",
+            "files": 73,
+            "lean": 48,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 144,
+            "title": "Multiplicative complexity",
+            "files": 80,
+            "lean": 56,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 145,
+            "title": "Arbitrary gates",
+            "files": 88,
+            "lean": 65,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 146,
+            "title": "Inner product in depth-two threshold circuits",
+            "files": 229,
+            "lean": 196,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 147,
+            "title": "Parity and threshold circuit size",
+            "files": 35,
+            "lean": 18,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 148,
+            "title": "Forrelation and AC⁰[p]",
+            "files": 74,
+            "lean": 49,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 149,
+            "title": "Inner product and parity gates",
+            "files": 50,
+            "lean": 29,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 150,
+            "title": "Depth-three circuits",
+            "files": 45,
+            "lean": 19,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 151,
+            "title": "Majority formulas",
+            "files": 117,
+            "lean": 86,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 152,
+            "title": "KRW conjecture",
+            "files": 99,
+            "lean": 74,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 153,
+            "title": "Monotone matching",
+            "files": 85,
+            "lean": 67,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 154,
+            "title": "Matching and semidefinite programs",
+            "files": 72,
+            "lean": 50,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 155,
+            "title": "Nondeterministic branching programs",
+            "files": 84,
+            "lean": 58,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 156,
+            "title": "Polynomial size and MA",
+            "files": 77,
+            "lean": 54,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 157,
+            "title": "Rigid matrices and NP oracles",
+            "files": 230,
+            "lean": 199,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 158,
+            "title": "Range avoidance and MA oracles",
+            "files": 111,
+            "lean": 85,
+            "pdf": 1,
+            "svg": 3
+          },
+          {
+            "id": 159,
+            "title": "Rank method",
+            "files": 81,
+            "lean": 61,
+            "pdf": 1,
+            "svg": 0
+          },
+          {
+            "id": 160,
+            "title": "Circuit size and depth",
+            "files": 83,
+            "lean": 61,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 161,
+            "title": "Sums of products for shallow functions",
+            "files": 98,
+            "lean": 79,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Time and space",
+        "about": "What happens to the running time of a computation when its memory is limited? These entries consider several models of computation.",
+        "notes": [
+          {
+            "id": 162,
+            "title": "RAM time and space",
+            "files": 86,
+            "lean": 63,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 163,
+            "title": "SAT time and space",
+            "files": 135,
+            "lean": 108,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 164,
+            "title": "Branching programs",
+            "files": 42,
+            "lean": 26,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 165,
+            "title": "Nondeterministic RAM",
+            "files": 98,
+            "lean": 73,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 166,
+            "title": "Sakoda–Sipser problem",
+            "files": 40,
+            "lean": 18,
+            "pdf": 1,
+            "svg": 3
+          },
+          {
+            "id": 167,
+            "title": "Choiceless computation",
+            "files": 81,
+            "lean": 57,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 168,
+            "title": "Unique sink queries",
+            "files": 39,
+            "lean": 17,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Proof complexity",
+        "about": "A proof system specifies which steps are allowed. These notes ask how long or deep a proof needs to be in different systems.",
+        "notes": [
+          {
+            "id": 169,
+            "title": "Frege proof length",
+            "files": 109,
+            "lean": 81,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 170,
+            "title": "Modular Frege and the pigeonhole principle",
+            "files": 97,
+            "lean": 69,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 171,
+            "title": "Random CNF and bounded-depth Frege",
+            "files": 58,
+            "lean": 36,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 172,
+            "title": "Frege proofs of circuit bounds",
+            "files": 98,
+            "lean": 73,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 173,
+            "title": "Frege depth hierarchy",
+            "files": 93,
+            "lean": 64,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 174,
+            "title": "Random 3-CNF and resolution with parity",
+            "files": 90,
+            "lean": 61,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 175,
+            "title": "Resolution with parity and interpolation",
+            "files": 40,
+            "lean": 21,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 176,
+            "title": "Lovász–Schrijver proof length",
+            "files": 80,
+            "lean": 60,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 177,
+            "title": "Cutting planes coefficients",
+            "files": 53,
+            "lean": 33,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Quantum computation",
+        "about": "Quantum query complexity measures how often an algorithm needs to ask for information about its input.",
+        "notes": [
+          {
+            "id": 140,
+            "title": "Aaronson–Ambainis conjecture",
+            "files": 88,
+            "lean": 62,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 220,
+            "title": "Quantum entropy",
+            "files": 50,
+            "lean": 29,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 221,
+            "title": "Quantum oracle speedups",
+            "files": 105,
+            "lean": 83,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Algorithms & logic",
+    "topics": [
+      {
+        "name": "Algorithms",
+        "about": "These notes study the resources needed to solve particular computational problems, from recognizing structure to counting subgraphs.",
+        "notes": [
+          {
+            "id": 141,
+            "title": "Constraint satisfaction",
+            "files": 76,
+            "lean": 52,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 178,
+            "title": "Graph isomorphism",
+            "files": 128,
+            "lean": 102,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 179,
+            "title": "Braid conjugacy",
+            "files": 162,
+            "lean": 122,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 180,
+            "title": "Mapping class conjugacy",
+            "files": 460,
+            "lean": 432,
+            "pdf": 1,
+            "svg": 3
+          },
+          {
+            "id": 181,
+            "title": "Shift conjugacy",
+            "files": 208,
+            "lean": 175,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 182,
+            "title": "Polynomial factoring under GRH",
+            "files": 164,
+            "lean": 134,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 183,
+            "title": "Clique counting",
+            "files": 50,
+            "lean": 30,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 184,
+            "title": "Probabilistically checkable proofs and determinants",
+            "files": 76,
+            "lean": 53,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 185,
+            "title": "Minimum bisection",
+            "files": 49,
+            "lean": 27,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 186,
+            "title": "Decoding and NP",
+            "files": 41,
+            "lean": 18,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 187,
+            "title": "3SUM",
+            "files": 84,
+            "lean": 65,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 188,
+            "title": "Planted clique and tensor PCA",
+            "files": 94,
+            "lean": 76,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      },
+      {
+        "name": "Logic and groups",
+        "about": "A decision problem asks for a yes or no answer. In algebra and topology, even asking whether such a decision is always computable can be difficult.",
+        "notes": [
+          {
+            "id": 142,
+            "title": "Four-sphere recognition",
+            "files": 143,
+            "lean": 123,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 189,
+            "title": "Two-relator groups",
+            "files": 74,
+            "lean": 55,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 190,
+            "title": "Membership in one-relator groups",
+            "files": 65,
+            "lean": 44,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 191,
+            "title": "Matrix mortality",
+            "slug": "matrix-mortality-undecidable",
+            "summary": "The authors report that no algorithm decides for every finite set of 2 × 2 integer matrices whether some nonempty product is the zero matrix.",
+            "files": 53,
+            "lean": 28,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 192,
+            "title": "Word equations and length",
+            "slug": "word-equations-length-undecidable",
+            "summary": "The authors report that solvability of a word equation with linear length constraints is undecidable in general, even over a two-letter alphabet.",
+            "files": 50,
+            "lean": 24,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 193,
+            "title": "Sofic and hyperbolic groups",
+            "files": 96,
+            "lean": 69,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 194,
+            "title": "Wall’s D2 problem",
+            "files": 86,
+            "lean": 64,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 195,
+            "title": "Lück approximation",
+            "files": 72,
+            "lean": 53,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 196,
+            "title": "Symmetric group diameter",
+            "files": 46,
+            "lean": 25,
+            "pdf": 1,
+            "svg": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Discrete mathematics",
+    "topics": [
+      {
+        "name": "Codes and randomness",
+        "about": "These notes concern structure in noisy or partially random data, from extracting nearly uniform bits to correcting errors in a message.",
+        "notes": [
+          {
+            "id": 197,
+            "title": "Two-source extractors",
+            "files": 87,
+            "lean": 60,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 198,
+            "title": "Affine extractors",
+            "files": 89,
+            "lean": 64,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 199,
+            "title": "Ajtai–Linial construction",
+            "files": 79,
+            "lean": 56,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 200,
+            "title": "Adaptive coin flipping",
+            "files": 35,
+            "lean": 19,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 201,
+            "title": "Delsarte linear programming",
+            "files": 127,
+            "lean": 90,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 202,
+            "title": "Random codes and list decoding",
+            "files": 42,
+            "lean": 24,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 203,
+            "title": "Tanner codes",
+            "files": 88,
+            "lean": 58,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 204,
+            "title": "Testable codes",
+            "files": 115,
+            "lean": 86,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 205,
+            "title": "Three-query locally correctable codes",
+            "files": 97,
+            "lean": 71,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 206,
+            "title": "Real-valued locally decodable codes",
+            "files": 47,
+            "lean": 25,
+            "pdf": 1,
+            "svg": 2
+          }
+        ]
+      },
+      {
+        "name": "Polynomials",
+        "about": "These notes use algebraic language to describe the structure of functions on discrete sets.",
+        "notes": [
+          {
+            "id": 207,
+            "title": "Modulo-three correlation",
+            "files": 54,
+            "lean": 27,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 208,
+            "title": "Polynomial Fourier growth",
+            "files": 93,
+            "lean": 68,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 209,
+            "title": "Probabilistic degree of OR",
+            "files": 52,
+            "lean": 29,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 210,
+            "title": "Gowers U⁴ norm",
+            "files": 56,
+            "lean": 33,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 211,
+            "title": "Partition rank and analytic rank",
+            "files": 61,
+            "lean": 41,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 212,
+            "title": "Weak Fröberg conjecture",
+            "files": 112,
+            "lean": 85,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 213,
+            "title": "Additive bases",
+            "files": 44,
+            "lean": 23,
+            "pdf": 1,
+            "svg": 2
+          }
+        ]
+      },
+      {
+        "name": "Graphs and geometry",
+        "about": "Graphs describe which pairs are adjacent. Geometric problems add coordinates, distance and the question of how to cover a set of points.",
+        "notes": [
+          {
+            "id": 214,
+            "title": "List 1-2-3 conjecture",
+            "files": 55,
+            "lean": 35,
+            "pdf": 1,
+            "svg": 1,
+            "slug": "list-1-2-3-conjecture",
+            "summary": "The note claims that choosing one of three available weights per edge can always distinguish adjacent vertex sums on a simple graph without isolated edges."
+          },
+          {
+            "id": 215,
+            "title": "Modulo orientations",
+            "slug": "modulo-orientations-from-networks",
+            "summary": "For odd m ≥ 3, the authors report that edge-connectivity at least 2m suffices to orient every edge so that incoming and outgoing counts agree modulo m at each vertex.",
+            "files": 61,
+            "lean": 41,
+            "pdf": 1,
+            "svg": 1
+          },
+          {
+            "id": 216,
+            "title": "Bisections in cubic graphs",
+            "files": 118,
+            "lean": 86,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 217,
+            "title": "Slicing a hypercube",
+            "files": 39,
+            "lean": 21,
+            "pdf": 1,
+            "svg": 2
+          },
+          {
+            "id": 218,
+            "title": "Essential covers of the cube",
+            "files": 33,
+            "lean": 17,
+            "pdf": 1,
+            "svg": 2,
+            "slug": "cube-essential-cover-size",
+            "summary": "The note reports that the fewest hyperplanes in an essential cover of an n-dimensional cube is ⌈n/2⌉ + 1 for n ≥ 1. It uses a theorem from note 214.",
+            "cites": [
+              214
+            ]
+          },
+          {
+            "id": 219,
+            "title": "Polyhedron diameter",
+            "files": 52,
+            "lean": 26,
+            "pdf": 1,
+            "svg": 2,
+            "slug": "polyhedron-diameter-bound",
+            "summary": "How many steps along edges separate two corners? This note reports an upper bound on the longest shortest path in very high-dimensional polyhedra."
+          }
+        ]
+      }
+    ]
+  }
+]

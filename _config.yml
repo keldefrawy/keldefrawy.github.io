@@ -48,6 +48,9 @@ exclude:
   - vendor/
 
 collections:
+  drops:
+    output: true
+    permalink: /frontier-drops/:name/
   papers:
     output: true
     permalink: /knowledge/papers/:name/
@@ -58,6 +61,11 @@ collections:
     output: true
 
 defaults:
+  - scope:
+      path: ""
+      type: drops
+    values:
+      layout: drop
   - scope:
       path: ""
       type: papers

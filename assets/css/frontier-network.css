@@ -1,0 +1,64 @@
+#note-network {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+#note-network svg { display: block; width: 100%; height: auto; }
+#note-network .links { pointer-events: none; fill: none; }
+#note-network .cross { opacity: .18; stroke-width: .95; }
+#note-network .local { opacity: .48; stroke-width: 1.1; }
+#note-network .highlight { opacity: .94; stroke-width: 1.75; }
+#note-network .node, #note-network .area-label { cursor: pointer; }
+#note-network .node circle {
+  stroke: currentColor;
+  stroke-opacity: .065;
+  stroke-width: 8;
+}
+#note-network .node:hover circle, #note-network .chosen circle {
+  stroke: white;
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px #fff9);
+}
+#note-network .faded:not(:hover) { opacity: .16; }
+#note-network text {
+  text-anchor: middle;
+  font: 600 13px system-ui, sans-serif;
+  user-select: none;
+}
+#note-network .area-label {
+  paint-order: stroke fill;
+  stroke: #0b2040;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  letter-spacing: -.015em;
+}
+#note-network .area-label:hover { fill: white; text-decoration: underline; }
+#note-network .expanded .area-label { font-size: 21px; }
+#note-network .expanded .node text {
+  fill: #081a33;
+  font: 700 17px ui-monospace, monospace;
+  pointer-events: none;
+}
+#note-network .network-tip {
+  position: absolute;
+  width: max-content;
+  max-width: 80%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: #14203a;
+  background: white;
+  padding: .4rem .7rem;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+  box-shadow: 0 2px 12px #0004;
+}
+@container (max-width: 555px) {
+  #note-network .compact-hide { display: none; }
+  #note-network .area-label { font-size: 17px; }
+  #note-network .expanded .area-label { font-size: 24px; }
+  #note-network svg:not(.expanded) circle { r: 5px; }
+}

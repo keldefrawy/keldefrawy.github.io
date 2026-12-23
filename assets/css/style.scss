@@ -4816,6 +4816,10 @@ body.quick-abstract-dialog-open {
     linear-gradient(135deg, #f7fbff 0%, #fff 58%);
 }
 
+.home-writing-jump {
+  display: none;
+}
+
 .home-page-content {
   color: var(--publication-ink);
   display: grid;
@@ -5453,6 +5457,25 @@ body.quick-abstract-dialog-open {
 @media screen and (max-width: 960px) {
   body.home-page {
     padding: 28px;
+  }
+
+  .home-writing-jump {
+    align-items: center;
+    background: #f3f8ff;
+    border: 1px solid #dbe7f5;
+    border-radius: 8px;
+    box-sizing: border-box;
+    color: #0550ae;
+    display: flex;
+    font-weight: 600;
+    justify-content: space-between;
+    margin: 0 0 1.2rem;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+  }
+
+  #publications-patents-and-writings {
+    scroll-margin-top: 1.5rem;
   }
 
   body.home-page .wrapper > header {

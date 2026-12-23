@@ -1,0 +1,123 @@
+---
+layout: frontier
+explorer: public_key_map
+title: Public-Key Construction Map
+description: I compare the assumptions, reported constructions and connections among 29 public-key encryption notes in Anthropic’s crypto-notes.
+image:
+  path: /assets/images/public-key-map-share.png
+  width: 1200
+  height: 630
+  alt: A circular map of 29 public-key construction notes with links to Note 018 highlighted.
+---
+{% assign article = '/frontier-drops/anthropic-crypto-notes/' | relative_url %}
+<article class="routes" data-catalog="{{ '/assets/data/frontier-catalog.json?v=' | append: site.github.build_revision | relative_url }}">
+  <header class="route-intro">
+    <a href="{{ article }}#public-key-constructions">← Inside Anthropic’s crypto-notes</a>
+    <h1>Public-Key Construction <em>Map</em></h1>
+    <p>I mapped 29 notes to compare what the authors assume with what they say they can build. Choose a number to see both and follow the links to related notes.</p>
+  </header>
+
+  <form id="route-controls" role="search" hidden>
+    <div class="route-view" role="group" aria-label="Display">
+      <button type="button" id="show-map" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.5 8 6.5 15M13.5 8l4 7M8 18h8"/></svg> Map</button>
+      <button type="button" id="show-table" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg> Table</button>
+    </div>
+    <label class="route-query">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+      <input type="search" id="route-search" placeholder="Search Notes or Assumptions" aria-label="Search Notes or Assumptions">
+    </label>
+    <select id="route-family" aria-label="Group">
+      <option value="">All Groups</option>
+      {% for group in site.data.crypto_note_groups %}
+      <option value="{{ forloop.index0 }}">{{ group.title | escape }}</option>
+      {% endfor %}
+    </select>
+    <select id="route-link" aria-label="Link Type"><option value="">All Link Types</option></select>
+    <button type="button" id="route-reset">Reset</button>
+  </form>
+  <p id="route-status" role="status"></p>
+  <div id="route-map" hidden>
+    <div class="route-visual graph">
+      <div class="route-canvas">
+        <div id="route-graph" role="group" aria-label="Notes by Research Group">
+          <svg viewBox="0 0 512 512" aria-hidden="true">
+            <circle class="route-orbit" cx="256" cy="256" r="211"/>
+            <g id="route-arcs"></g>
+            <g id="route-lines"></g>
+          </svg>
+          <div class="route-tip" aria-hidden="true" hidden></div>
+        </div>
+        <div class="route-names" role="group" aria-label="Filter by Group"></div>
+      </div>
+      <div class="route-key">
+        <span class="key-source">Source Link</span>
+        <span class="key-order">Reading Order</span>
+        <span id="route-count"></span>
+      </div>
+    </div>
+    <section id="route-detail" aria-label="Selected Note">
+      <div class="route-overview">
+        <div class="route-meta">
+          <strong id="route-number"></strong>
+          <button id="route-up" type="button" aria-label="Back to Map" title="Back to Map">↑</button>
+          <button id="previous-note" type="button" aria-label="Previous Note" title="Previous Note">←</button>
+          <button id="next-note" type="button" aria-label="Next Note" title="Next Note">→</button>
+        </div>
+        <h2 tabindex="-1"></h2>
+        <dl>
+          <dt id="route-premise">Assumption</dt><dd></dd>
+          <dt>Reported Construction</dt><dd></dd>
+        </dl>
+        <div class="route-actions">
+          <button type="button" id="route-compare">Compare Notes</button>
+          <a id="route-original" href="{{ article }}#map">Full Catalog ↗</a>
+          <button type="button" id="route-copy">Copy Link</button>
+        </div>
+      </div>
+      <h3 id="related-title">Related Notes</h3>
+      <div id="related-notes" tabindex="0" role="region" aria-labelledby="related-title"></div>
+    </section>
+  </div>
+
+  <table id="route-table">
+    <caption>Assumptions and Reported Constructions</caption>
+    <thead><tr><th scope="col">Note</th><th scope="col">Assumption or Model</th><th scope="col">Reported Construction</th></tr></thead>
+    <tbody>
+      {% for group in site.data.crypto_note_groups %}
+      {% assign family = forloop.index0 %}
+      {% for note in group.notes %}
+      <tr data-id="{{ note.id }}" data-group="{{ family }}">
+        <th scope="row"><a href="{{ article }}#note-{{ note.id }}"><span>{{ note.id | prepend: '00' | slice: -3, 3 }}</span> <b>{{ note.label | escape }}</b></a><small>{{ group.title | escape }}</small></th>
+        <td data-label="Assumption or Model">{{ note.assumes | escape }}</td>
+        <td data-label="Reported Construction">{{ note.constructs | escape }}</td>
+      </tr>
+      {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="route-method">
+    <section>
+      <h2>How to Read the Connections</h2>
+      <p>I used color to group notes by their starting point or goal. Solid curves show links in the source material. Dashed curves suggest a reading order. Two notes can be connected in several ways. I use the arrows in the note panel to show which note refers to the other.</p>
+    </section>
+    <section>
+      <h2>Scope of the Map</h2>
+      <p>I included all 29 notes that the <a href="{{ article }}#public-key-constructions">December 22 catalog</a> tags as public-key encryption constructions. My summaries condense the authors’ claims and omit some technical conditions. I haven’t ranked the assumptions or independently checked the proofs.</p>
+    </section>
+  </div>
+  <details class="route-legend">
+    <summary>Link Types and Sources</summary>
+    <p>A bibliography entry cites a note. A README link points to it in the project documentation. When I see a Lean project dependency, I know one project lists the other as a requirement. I’d still need to check which individual theorems depend on one another.</p>
+    <p>A result reference credits a specific result, and a variant adapts another construction. The six color groups and suggested reading order reflect how I’d approach the collection. I show only links between notes in this set of 29.</p>
+    <a href="{{ article }}#sources">Sources and Counting Method</a>
+  </details>
+  <dialog id="route-dialog" aria-labelledby="compare-title">
+    <form method="dialog"><button aria-label="Close Comparison">×</button></form>
+    <h2 id="compare-title">Compare Notes</h2>
+    <label>Compare With <select id="compare-with"></select></label>
+    <div id="compare-pair"></div>
+    <h3>Direct Connections</h3>
+    <div id="compare-links"></div>
+  </dialog>
+</article>
