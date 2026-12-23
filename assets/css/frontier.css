@@ -42,6 +42,15 @@ a:hover, nav button:hover { color: var(--accent-deep); }
 .masthead nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--accent); }
 .newsletter-link { gap: 8px; color: var(--accent-deep); white-space: nowrap; min-height: 44px; }
 .newsletter-link:hover > span { text-decoration: underline; text-underline-offset: 4px; }
+.free-signup { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 88px); max-width: 1100px; margin: clamp(40px, 7vw, 108px) auto; }
+.signup-copy { align-self: end; }
+.free-signup h1 { font: 400 clamp(45px, 5vw, 66px)/1.04 var(--serif); color: var(--accent-deep); letter-spacing: -.044em; }
+.free-signup p { font-size: 18px; margin-top: 18px; text-wrap: pretty; }
+.free-signup .signup-help { color: var(--secondary); font-size: 15px; }
+.free-signup a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.signup-form { grid-area: 1 / 2 / 3 / 3; align-self: center; min-width: 0; border: 1px solid var(--accent-border); border-radius: 16px; background: var(--accent-subtle); text-align: center; }
+.signup-form iframe { display: block; width: 100%; border: 0; border-radius: 16px 16px 0 0; background: white; }
+.signup-form a { display: inline-block; padding: 13px; font-weight: 550; font-size: 14px; }
 .site-foot { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 34px; color: var(--secondary); font-size: 14px; }
 dialog { padding: 40px; color: inherit; line-height: 1.6; max-width: min(92%, 530px); border-radius: 18px; border: none; }
 dialog::backdrop { background: #0b1e3580; }
@@ -191,7 +200,10 @@ dialog a, .prose a, .caption a { color: var(--accent-deep); text-decoration: und
   .masthead { height: 68px; }
   .masthead nav { gap: 20px; font-size: 14px; }
   .author { font-size: 18px; }
-  .newsletter-platform { display: none; }
+  .free-signup { grid-template-columns: minmax(0, 1fr); max-width: 510px; margin-top: 22px; gap: 20px; }
+  .free-signup p { font-size: 16px; margin-top: 12px; }
+  .free-signup .signup-help { margin: 0; }
+  .signup-form { grid-area: auto; }
   .intro { min-height: 0; padding: 32px 0 0; display: block; }
   .intro h1 { font-size: clamp(44px,13.9vw,80px); }
   .intro p { max-width: none; font-size: 16px; line-height: 1.45; margin-top: 12px; }
@@ -233,7 +245,10 @@ dialog a, .prose a, .caption a { color: var(--accent-deep); text-decoration: und
   .construction-groups summary span { float: none; display: inline-block; margin-left: 4px; }
   .construction-links a { overflow-wrap: anywhere; }
 }
-@media (max-width: 440px) {
+@media (max-width: 480px) {
+  .masthead:has(.newsletter-link) { flex-direction: column; align-items: stretch; height: auto; padding-top: 12px; }
+  .masthead nav { justify-content: space-between; }
+  .signup-form iframe { height: 370px; }
   .newsletter-link .icon { display: none; }
   .masthead nav { gap: 14px; }
 }
