@@ -14,8 +14,18 @@ layout: frontier
     </div>
     <div class="release-art graph">{% include drop-art.html art=page.art %}</div>
   </header>
+  <nav class="reading-nav" aria-label="In This Analysis">
+    <a href="#summary">Summary</a>
+    <a href="#expected">Expectations</a>
+    <a href="#interesting">Observations</a>
+    <a href="#surprised">Surprises</a>
+    <a href="#checks">Checks</a>
+    <a href="#updates">Updates</a>
+    <a href="#sources">Sources</a>
+  </nav>
   <div class="prose">
     {{ content }}
+    {% include release-history.html %}
     <section class="release-sources" id="sources" aria-label="Sources">
       <h2>Sources</h2>
       <ul>

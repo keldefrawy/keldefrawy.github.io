@@ -1,0 +1,11 @@
+{% if page.updates.size > 0 %}
+<section class="event-log" id="updates" aria-labelledby="updates-heading">
+  <h2 id="updates-heading">Updates and Timeline</h2>
+  <ol>
+    {% for event in page.updates %}
+      {% include release-event.html item=event entry=page %}
+    {% endfor %}
+  </ol>
+  <a class="all-updates" href="{{ '/frontier-drops/updates/' | relative_url }}">Updates Across All Drops →</a>
+</section>
+{% endif %}

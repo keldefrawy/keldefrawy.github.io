@@ -14,6 +14,18 @@ lead: I used AI to map 222 numbered entries. I’ll start with eight reports dis
 cover: crypto-notes.svg
 cover_label: Explore Map
 explorer: crypto_notes
+updates:
+  - date: "2026-12-22"
+    title: A separate review of eight reports
+    text: Markku-Juhani O. Saarinen summarizes five new reports and three revisions. His team assigns one Medium, five Low and two Informational ratings.
+    source: Saarinen · NIST’s PQC Forum
+    url: https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/J3MTqp4WMww
+    followup: true
+  - date: "2026-12-22"
+    title: Anthropic releases crypto-notes
+    text: I use this snapshot as the reference for the map and the counts of folders, files and papers.
+    source: Anthropic · December 22 snapshot
+    url: https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9
 ---
 
 <nav class="essay-nav" aria-label="In This Article">
@@ -22,6 +34,7 @@ explorer: crypto_notes
   <a href="#map">Interactive Map</a>
   <a href="{{ page.url | append: 'public-key-map/' | relative_url }}">29-Note Public-Key Map</a>
   <a href="#more-notes">Further Reading</a>
+  <a href="#updates">Updates</a>
   <a href="#sources">Sources</a>
 </nav>
 
@@ -91,6 +104,15 @@ I grouped the **29 notes** the catalog tags as both public-key encryption and co
 
 ## What I Counted {#how-big-is-this-release}
 
+I expected that counting papers would give me a reasonable first estimate of the number of research projects. What surprised me was how much information even that simple count loses.
+
+| Unit | Count | What the Number Means |
+| --- | ---: | --- |
+| Numbered folders | 222 | The starting points on the map, including one index |
+| Folders with a PDF | 210 | Twelve entries have no PDF |
+| PDF files | 212 | One folder has three PDFs |
+| Catalog entries tagged as papers | 208 | A classification supplied by the catalog |
+
 I gave each folder one dot. File counts vary widely. [Note 001](#note-1) accounts for more than half the file paths in the numbered folders. The median is 97 paths per folder.
 
 <figure class="comparison">
@@ -108,6 +130,14 @@ I count **222 numbered folders and one guide**. A folder can hold several result
 I start with the statement submitted to the proof checker. For [Note 018](#read-18), the claim is conditional on a mathematical assumption. For [Note 007](#read-7), the claim connects specific machine code to a specification.
 
 I follow two links from 007. [Note 014](#read-14) tells me how the authors represented the standard. [Note 015](#read-15) tells me how they modeled the processor. Both matter when I interpret what the proof says about a real machine.
+
+## What I Would Check Next {#checks}
+
+I’m still forming an opinion on [Note 192](#read-192). What caught my attention is the boundary between two questions about strings. The authors report undecidability for word equations with linear constraints on lengths, yet a restriction on the order of variables gives a decidable case. I would write down the exact conditions of each statement side by side before summarizing either one. A short description that omits the order condition could make them sound contradictory.
+
+For future revisions I would also record which claim changed. A correction to a catalog summary, a new version of a paper and a change to a formal statement have different implications for a reader following the map.
+
+{% include release-history.html %}
 
 <details class="method" id="sources" markdown="1">
 <summary>Sources and Counting Method</summary>

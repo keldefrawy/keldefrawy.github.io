@@ -1,0 +1,12 @@
+{% capture event_id %}update-{{ include.item.date }}-{{ include.item.title | slugify }}{% endcapture %}
+<li{% unless page.history %} id="{{ event_id }}"{% endunless %} data-lab="{{ include.entry.lab | slugify }}" data-entry="{{ include.entry.slug | escape }}">
+  <time datetime="{{ include.item.date | escape }}">{{ include.item.date | date: "%b %-d, %Y" }}</time>
+  <div>
+    {% if page.history %}<h2>{{ include.item.title | escape }}</h2>{% else %}<h3>{{ include.item.title | escape }}</h3>{% endif %}
+    <p>{{ include.item.text | escape }}</p>
+    <a href="{{ include.item.url | escape }}">{{ include.item.source | escape }} ↗</a>
+    {% if page.history %}
+    <a class="event-article" href="{{ include.entry.url | relative_url }}#{{ event_id }}">{{ include.entry.title | escape }} →</a>
+    {% endif %}
+  </div>
+</li>

@@ -42,13 +42,35 @@ art = read.call("_includes/drop-art.html").scan(/{% when '([^']+)' %}/).flatten
 drops = Dir.glob("_drops/*.md", base: root).to_h do |path|
   data = YAML.safe_load(read.call(path).split(/^---\s*$/, 3).fetch(1), permitted_classes: [Date, Time])
   slug = File.basename(path, ".md")
+  events = data.fetch("updates")
+  dates = events.map do |event|
+    day = event.fetch("date")
+    abort "Use a quoted ISO date for #{slug}" unless day.is_a?(String) && Date.iso8601(day).iso8601 == day
+    abort "Missing event source for #{slug}" unless event.fetch("url").start_with?("https://")
+    %w[title source text].each do |key|
+      abort "Empty event #{key} in #{slug}" if event.fetch(key).strip.empty?
+    end
+    day
+  end
+  abort "Missing release event for #{slug}" unless dates.include?(data.fetch("date").strftime("%F"))
+  abort "Order events newest first for #{slug}" unless dates == dates.sort.reverse
+  abort "Repeated events for #{slug}" unless events.uniq { |e| e.values_at("date", "title") }.size == events.size
   if data["layout"] == "brief"
+    %w[summary expected interesting surprised checks].each do |section|
+      abort "Missing navigation target #{section} for #{slug}" unless read.call(path).include?("{##{section}}")
+    end
+    abort "Missing comparison in #{slug}" unless read.call(path).match?(/^\| *---/)
     abort "Missing illustration for #{slug}" unless art.include?(data.fetch("art"))
     abort "Missing second source for #{slug}" if data["second_lab"] && !data["references"]&.any?
     urls = [data.fetch("source")] + data.fetch("references", []).map { |ref| ref.fetch("url") }
     abort "Check sources for #{slug}" unless urls.uniq == urls && urls.all? { |url| url.start_with?("https://") }
   end
   [slug, data]
+end
+abort "Missing follow-up archive" unless read.call("frontier-drops/index.html").include?("/frontier-drops/updates/") &&
+  read.call("frontier-drops/updates/index.html").include?("include release-event.html")
+abort "Missing article histories" unless %w[_layouts/brief.html _drops/anthropic-crypto-notes.md].all? do |path|
+  read.call(path).include?("include release-history.html")
 end
 { "openai-math" => "2026-10-06", "vp-vs-vnp" => "2026-11-23", "anthropic-sqisign" => "2026-12-21" }.each do |slug, date|
   abort "Check release date for #{slug}" unless drops.fetch(slug).fetch("date").to_s == date

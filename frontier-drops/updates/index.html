@@ -1,0 +1,42 @@
+---
+layout: frontier
+title: Frontier Drops Updates
+history: true
+description: Corrections, independent reviews and follow-up work across Frontier Drops, newest first.
+---
+{% assign drops = site.drops | sort: 'date' | reverse %}
+{% assign all_dates = "" | split: "," %}
+{% for article in drops %}
+  {% assign event_dates = article.updates | map: "date" %}
+  {% assign all_dates = all_dates | concat: event_dates %}
+{% endfor %}
+{% assign all_dates = all_dates | uniq | sort | reverse %}
+<article class="release-note history-page">
+  <a class="back" href="{{ '/frontier-drops/' | relative_url }}#releases">← Release Timeline</a>
+  <h1>Frontier Drops Updates</h1>
+  <p>I track corrections, reviews and follow-up work here. Each date refers to the source. The <a href="{{ '/frontier-drops/' | relative_url }}">release timeline</a> keeps the original publication order.</p>
+  <div class="history-filter" hidden>
+    <label for="pick-drop">Filter by Drop</label>
+    <select id="pick-drop"><option value="">All Drops</option>
+      {% for article in drops %}
+      <option value="{{ article.slug | escape }}">{{ article.title | escape }}</option>
+      {% endfor %}
+    </select>
+    <p role="status"></p>
+  </div>
+  <section class="event-log" aria-label="Updates, Newest First">
+    <ol>
+      {% for day in all_dates %}
+        {% for article in drops %}
+          {% assign release_day = article.date | date: "%Y-%m-%d" %}
+          {% assign events = article.updates | where: "date", day %}
+          {% for event in events %}
+            {% if day > release_day or event.followup %}
+              {% include release-event.html item=event entry=article %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+    </ol>
+  </section>
+</article>

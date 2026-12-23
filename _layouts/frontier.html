@@ -8,8 +8,9 @@
   <link rel="alternate" type="application/atom+xml" href="{{ '/frontier-drops/feed.xml' | absolute_url }}" title="Frontier Drops">
   {% assign version = site.github.build_revision | default: "local" %}
   <link rel="stylesheet" href="{{ '/assets/css/frontier.css?v=' | append: version | relative_url }}">
-  {% if page.timeline or page.art or page.explorer == 'crypto_notes' %}
+  {% if page.timeline or page.art or page.explorer == 'crypto_notes' or page.history %}
   <link rel="stylesheet" href="{{ '/assets/css/frontier-archive.css?v=' | append: version | relative_url }}">
+  <script src="{{ '/assets/js/frontier-evidence.js?v=' | append: version | relative_url }}" defer></script>
   {% endif %}
   {% if page.art == 'polynomial' %}
   <link rel="stylesheet" href="{{ '/assets/css/vp-example.css?v=' | append: version | relative_url }}">

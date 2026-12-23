@@ -1,0 +1,21 @@
+<div class="rates" data-proving-rates>
+  <div class="rate-options" hidden>
+    <span>Request Length</span>
+    <div role="group" aria-label="Request length in tokens">
+      <button type="button" aria-controls="rates-short">1k</button>
+      <button type="button" aria-controls="rates-long">128k</button>
+    </div>
+  </div>
+  <div aria-live="polite">
+    {% for sample in page.measurements %}
+    <figure id="rates-{{ sample.mode }}">
+      <figcaption>{{ sample.length }} tokens · Llama 4 Maverick · Tokens proved per second per H100</figcaption>
+      {% for value in sample.variants %}
+      <div class="bar-label"><span>{{ value.label | escape }}</span><strong>{{ value.rate }}</strong></div>
+      <div class="bar-base" aria-hidden="true"><span style="width:{{ value.rate | times: 100.0 | divided_by: 3680 | round: 2 }}%"></span></div>
+      {% endfor %}
+      <p>{{ sample.note | escape }}</p>
+    </figure>
+    {% endfor %}
+  </div>
+</div>

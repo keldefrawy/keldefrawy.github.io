@@ -28,7 +28,7 @@ description: AI-assisted analysis, verification, and visualization of cryptograp
         {% assign nav_month = month %}
       {% endfor %}
     </nav>
-    <span class="sort-order"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m-4-4 4 4 4-4M12 5h9m-9 5h6m-4 5h2"/></svg>Newest First</span>
+    <a class="history-link" href="{{ '/frontier-drops/updates/' | relative_url }}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>Updates</a>
   </div>
   <ol class="timeline">
     {% for drop in drops %}
@@ -45,7 +45,7 @@ description: AI-assisted analysis, verification, and visualization of cryptograp
           <h3><a href="{{ drop.url | relative_url }}">{{ drop.title | escape }}</a></h3>
           <p>{{ drop.description | escape }}</p>
           <div class="actions">
-            {% if drop.art %}{% assign action = 'Read Note' %}{% else %}{% assign action = 'Read Analysis' %}{% endif %}
+            {% assign action = 'Read Analysis' %}
             <a class="primary" href="{{ drop.url | relative_url }}" aria-label="{{ action }} · {{ drop.title | escape }}">{{ action }} <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
             {% if drop.references %}
             <a class="source" href="{{ drop.url | relative_url }}#sources" aria-label="Sources for {{ drop.title | escape }}">Sources <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
