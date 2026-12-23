@@ -40,9 +40,8 @@ Karim Eldefrawy, Ph.D., is the Co-founder & CTO of [Confidencial.io](https://www
 
 ## Publications, Patents, and Writings
 
-* [Analysis of Frontier Lab Drops]({{ '/frontier-drops/' | relative_url }})
-* [Publications]({{ '/pubs.html' | relative_url }})
-* [Patents (32)]({{ '/patents.html' | relative_url }})
+* [Publications (75+)]({{ '/pubs.html' | relative_url }})
+* [Patents (32+)]({{ '/patents.html' | relative_url }})
 * [Short informal articles]({{ '/thoughts.html' | relative_url }})
 * [The R&amp;D Ratchet]({{ '/rd-ratchet/' | relative_url }})
 
@@ -52,6 +51,7 @@ Karim Eldefrawy, Ph.D., is the Co-founder & CTO of [Confidencial.io](https://www
 
 ## Explore Publications
 
+* [Analysis of Frontier Lab Drops]({{ '/frontier-drops/' | relative_url }})
 * [Browse publications by research area]({{ '/publications/' | relative_url }})
 * [Scientific knowledge maps]({{ '/knowledge/' | relative_url }})
 * [Google Scholar](https://scholar.google.com/citations?user=e9UP75IAAAAJ&hl=en)
