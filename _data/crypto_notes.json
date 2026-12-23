@@ -1463,6 +1463,8 @@
           {
             "id": 166,
             "title": "Sakoda–Sipser problem",
+            "slug": "sakoda-sipser-one-way-liveness",
+            "summary": "The paper reports that even with a four-letter alphabet, simulating a one-way nondeterministic automaton with a two-way deterministic one can require exponentially many states.",
             "files": 40,
             "lean": 18,
             "pdf": 1,

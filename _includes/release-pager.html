@@ -1,0 +1,12 @@
+{% assign ordered = site.drops | sort: 'date' %}
+{% for drop in ordered %}
+  {% if drop.url == page.url %}
+    {% unless forloop.first %}{% assign prev_i = forloop.index0 | minus: 1 %}{% assign older = ordered[prev_i] %}{% endunless %}
+    {% unless forloop.last %}{% assign next_i = forloop.index0 | plus: 1 %}{% assign newer = ordered[next_i] %}{% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<nav class="release-pager" aria-label="Browse Releases">
+  {% if older %}<a href="{{ older.url | relative_url }}"><span>← Older · {{ older.date | date: '%b %-d' }}</span>{{ older.title | escape }}</a>{% endif %}
+  {% if newer %}<a class="newer" href="{{ newer.url | relative_url }}"><span>Newer · {{ newer.date | date: '%b %-d' }} →</span>{{ newer.title | escape }}</a>{% endif %}
+</nav>

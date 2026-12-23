@@ -1,0 +1,172 @@
+<svg viewBox="0 0 320 184" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  {% case include.art %}
+  {% when 'wave' %}
+    <path d="M12 92H308M85 21V163M235 21V163" stroke-dasharray="2 6" opacity=".34"/>
+    <g stroke="#7fbcff" stroke-width="1.5" opacity=".67">
+      {% for i in (0..8) %}
+        {% assign offset = i | times: 6 %}
+        <path d="M12 92C64 92 97 {{ 152 | minus: offset }} 160 92S256 {{ 32 | plus: offset }} 308 92"/>
+      {% endfor %}
+    </g>
+    <g stroke-width="1.6">
+      {% for i in (0..12) %}
+        {% assign offset = i | times: 9 %}
+        <path d="M12 92C58 92 81 {{ 16 | plus: offset }} 160 92S262 {{ 168 | minus: offset }} 308 92" opacity=".78"/>
+      {% endfor %}
+    </g>
+    <path d="M12 92C58 92 81 16 160 92S262 168 308 92" stroke-width="3.5"/>
+    <g fill="#f8bd64" stroke="#181b22">
+      <circle cx="12" cy="92" r="5"/><circle cx="160" cy="92" r="7"/><circle cx="308" cy="92" r="5"/>
+    </g>
+  {% when 'private' %}
+    <g stroke="#65daca" stroke-width="1.6">
+      <ellipse cx="160" cy="92" rx="132" ry="36" transform="rotate(-18 160 92)" opacity=".65"/>
+      <ellipse cx="160" cy="92" rx="132" ry="36" transform="rotate(18 160 92)" opacity=".32"/>
+      <circle cx="47" cy="108" r="6" fill="#65daca"/>
+      <circle cx="269" cy="38" r="5" fill="#65daca"/>
+    </g>
+    <path d="M160 20Q188 39 219 43V81Q219 135 160 164Q101 135 101 81V43Q132 39 160 20Z" fill="#181b22" stroke-width="3.5"/>
+    <path d="M160 33Q183 47 208 52V81Q208 126 160 152Q112 126 112 81V52Q137 47 160 33Z" fill="currentColor" fill-opacity=".07" opacity=".52"/>
+    <path d="M143 83V72A17 17 0 0 1 177 72V83M138 83H182Q187 83 187 88V116Q187 121 182 121H138Q133 121 133 116V88Q133 83 138 83Z" stroke-width="3.5"/>
+    <path d="M148 102L156 110L173 93" stroke="#65daca" stroke-width="5"/>
+  {% when 'statement' %}
+    <g fill="#181b22">
+      <path d="M45 31H119L143 55V147Q143 153 137 153H45Q39 153 39 147V37Q39 31 45 31ZM119 31V55H143"/>
+      <path d="M183 31H257L281 55V147Q281 153 275 153H183Q177 153 177 147V37Q177 31 183 31ZM257 31V55H281" stroke="#81baff"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M57 54H87M57 74H122M57 117H96M57 132H114" opacity=".74"/>
+      <path d="M195 54H227M208 74H252M195 117H258M208 132H244" stroke="#81baff" opacity=".78"/>
+    </g>
+    <g stroke="#f8bd64">
+      <path d="M51 86H130V104H51ZM190 86H269V104H190Z" fill="#f8bd64" fill-opacity=".16" stroke-width="1.5"/>
+      <path d="M61 95H103M217 95H256" stroke-width="4"/>
+      <path d="M130 95H190" stroke-dasharray="3 5"/>
+      <circle cx="130" cy="95" r="4" fill="#f8bd64"/><circle cx="190" cy="95" r="4" fill="#f8bd64"/>
+    </g>
+  {% when 'hierarchy' %}
+    <g transform="rotate(-13 160 92)">
+      <ellipse cx="160" cy="92" rx="133" ry="66" fill="currentColor" fill-opacity=".035"/>
+      <ellipse cx="139" cy="92" rx="103" ry="54" stroke="#8dbfff" fill="#8dbfff" fill-opacity=".055"/>
+      <ellipse cx="119" cy="92" rx="74" ry="41" stroke="#67d7c4" fill="#67d7c4" fill-opacity=".09"/>
+      <ellipse cx="99" cy="92" rx="44" ry="27" stroke="#f8bd64" fill="#f8bd64" fill-opacity=".12"/>
+      <path d="M95 92H273" opacity=".42" stroke-dasharray="2 6" stroke-width="1.6"/>
+      <g stroke="#181b22" stroke-width="2">
+        <circle cx="95" cy="92" r="8" fill="#f8bd64"/>
+        <circle cx="168" cy="92" r="7" fill="#67d7c4"/>
+        <circle cx="217" cy="92" r="7" fill="#8dbfff"/>
+        <circle cx="268" cy="92" r="7" fill="currentColor"/>
+      </g>
+    </g>
+  {% when 'polynomial' %}
+    <g stroke="#80baff" stroke-width="2">
+      <path d="M38 150L68 92L99 150L160 92L221 150L252 92L282 150M68 92L160 31L252 92"/>
+      <path d="M160 31V92M68 92L221 150M252 92L99 150" opacity=".48"/>
+    </g>
+    <g fill="#181b22" stroke-width="3">
+      <circle cx="160" cy="31" r="17"/><circle cx="68" cy="92" r="15"/>
+      <circle cx="160" cy="92" r="15"/><circle cx="252" cy="92" r="15"/>
+      <path d="M153 31H167M160 24V38M63 87L73 97M63 97L73 87M154 92H166M160 86V98M247 87L257 97M247 97L257 87"/>
+    </g>
+    <g fill="#f8bd64" stroke="#181b22">
+      <circle cx="38" cy="150" r="8"/><circle cx="99" cy="150" r="8"/>
+      <circle cx="221" cy="150" r="8"/><circle cx="282" cy="150" r="8"/>
+    </g>
+  {% when 'inference' %}
+    <g stroke-width="1.5" opacity=".54">
+      {% for j in (0..2) %}
+        {% assign y = j | times: 39 | plus: 53 %}
+        <path d="M34 33L90 {{ y }}L34 72M34 111L90 {{ y }}L34 150M144 66L90 {{ y }}L144 118"/>
+      {% endfor %}
+    </g>
+    <path d="M144 66L174 92L144 118M174 92H211M202 84L211 92L202 100" stroke-width="3"/>
+    <g fill="currentColor" stroke="#181b22">
+      <circle cx="34" cy="33" r="7"/><circle cx="34" cy="72" r="7"/>
+      <circle cx="34" cy="111" r="7"/><circle cx="34" cy="150" r="7"/>
+      <circle cx="90" cy="53" r="9"/><circle cx="90" cy="92" r="9"/><circle cx="90" cy="131" r="9"/>
+      <circle cx="144" cy="66" r="9"/><circle cx="144" cy="118" r="9"/>
+    </g>
+    <g stroke="#68dac5">
+      <circle cx="256" cy="92" r="36" fill="#68dac5" fill-opacity=".1" stroke-width="3"/>
+      <path d="M239 92L251 103L273 80" stroke-width="5"/>
+      <path d="M256 43V32M256 141V152M222 57L214 49M290 57L298 49M222 127L214 135M290 127L298 135" opacity=".58"/>
+    </g>
+  {% when 'logic' %}
+    <g stroke-width="2.5">
+      <path d="M160 26V43M92 67V49Q92 43 98 43H222Q228 43 228 49V67"/>
+      {% for i in (0..1) %}
+        <g transform="translate({{ i | times: 136 }} 0)">
+          <path d="M92 67V86M58 107V92Q58 86 64 86H120Q126 86 126 92V107" opacity=".8"/>
+          <path d="M41 151V128H75V151M58 107V128M109 151V128H143V151M126 107V128" opacity=".54"/>
+          <g fill="#181b22">
+            <circle cx="92" cy="67" r="9"/><circle cx="58" cy="107" r="8"/><circle cx="126" cy="107" r="8"/>
+          </g>
+        </g>
+      {% endfor %}
+    </g>
+    <path d="M160 26V43H228V67V86H194V107V128H211V151" stroke="#f8bd64" stroke-width="3.5"/>
+    <g fill="#f8bd64" stroke="#181b22">
+      <circle cx="160" cy="26" r="11"/><circle cx="228" cy="67" r="10"/><circle cx="194" cy="107" r="9"/>
+    </g>
+    {% for i in (0..7) %}
+      <path transform="translate({{ i | times: 34 | plus: 41 }} 151)" d="M-6 -6H6V6H-6Z" {% if i == 5 %}stroke="#f8bd64" fill="#f8bd64"{% else %}stroke="#86baff" fill="#181b22"{% endif %}/>
+    {% endfor %}
+  {% when 'code' %}
+    {% for i in (0..1) %}
+      <g transform="rotate({{ i | times: 180 }} 160 92)">
+        <g stroke="#84bbff" stroke-width="2">
+          <path d="M103 56H78L55 33H30M103 74H65L53 62H42M103 92H20M103 110H65L53 122H42M103 128H78L55 151H30" opacity=".76"/>
+          <g fill="#181b22">
+            <circle cx="30" cy="33" r="4"/><circle cx="42" cy="62" r="4"/><circle cx="20" cy="92" r="4"/>
+            <circle cx="42" cy="122" r="4"/><circle cx="30" cy="151" r="4"/>
+          </g>
+        </g>
+        <path d="M124 35V18M142 35V18M160 35V18M178 35V18M196 35V18" stroke-width="3.5"/>
+      </g>
+    {% endfor %}
+    <path d="M115 35H205Q217 35 217 47V137Q217 149 205 149H115Q103 149 103 137V47Q103 35 115 35Z" fill="#181b22" stroke-width="3"/>
+    <path d="M124 51H201V133H119V56Z" fill="currentColor" fill-opacity=".07" opacity=".7"/>
+    <path d="M137 92L154 109L184 76" stroke="#69dcc4" stroke-width="6"/>
+  {% when 'quantum' %}
+    <g stroke-width="2" opacity=".6">
+      <path d="M23 39H297M23 92H297M23 145H297"/>
+    </g>
+    <g stroke-width="3">
+      <path d="M117 39V145M245 39V92" stroke="#85baff"/>
+      <path d="M43 22H77V56H43ZM169 75H203V109H169ZM228 128H262V162H228Z" fill="#181b22"/>
+      <path d="M49 39Q55 25 60 39T71 39M176 92Q182 78 187 92T197 92M234 145Q240 131 245 145T256 145"/>
+      <g stroke="#85baff">
+        <circle cx="117" cy="39" r="6" fill="#85baff"/><circle cx="245" cy="92" r="6" fill="#85baff"/>
+        <circle cx="117" cy="145" r="15" fill="#181b22"/><circle cx="245" cy="39" r="15" fill="#181b22"/>
+        <path d="M102 145H132M117 130V160M230 39H260M245 24V54"/>
+      </g>
+    </g>
+    <path d="M146 19V165M218 19V165" stroke-dasharray="2 6" stroke-width="1.5" opacity=".3"/>
+  {% when 'revision' %}
+    <g transform="rotate(-10 95 91)">
+      <path d="M53 39H113L135 61V143H53ZM113 39V61H135" fill="#181b22" opacity=".75"/>
+      <path d="M68 61H93M68 78H119M68 95H110M68 112H120M68 129H91" opacity=".5" stroke-width="3"/>
+      <path d="M62 99L119 91" stroke="#ff926d" stroke-width="4"/>
+    </g>
+    <g transform="rotate(8 224 91)">
+      <path d="M182 39H242L264 61V143H182ZM242 39V61H264" fill="#181b22"/>
+      <path d="M197 61H222M197 78H248M197 112H235M197 129H220" stroke-width="3"/>
+      <path d="M197 95H246" stroke="#69dcc4" stroke-width="5"/>
+      <circle cx="254" cy="132" r="20" stroke="#69dcc4" fill="#181b22"/>
+      <path d="M245 132L251 138L263 125" stroke="#69dcc4" stroke-width="3.5"/>
+    </g>
+    <path d="M120 37Q151 5 193 26L181 30M193 26L189 14" stroke="#69dcc4" stroke-width="3"/>
+    <path d="M190 148Q160 178 125 158" stroke-dasharray="3 6" opacity=".55"/>
+  {% when 'library' %}
+    {% for i in (0..2) %}
+      <g transform="translate(0 {{ i | times: -24 | plus: 48 }})" {% if i == 0 %}stroke="#64cbbd"{% elsif i == 1 %}stroke="#81baff"{% endif %}>
+        <path d="M38 66L146 17L282 63V71L174 121L38 74Z" fill="#181b22"/>
+        <path d="M38 66L174 113L282 63M174 113V121" fill="currentColor" fill-opacity=".04"/>
+      </g>
+    {% endfor %}
+    <path d="M98 52L143 32L220 58L175 78Z" fill="currentColor" fill-opacity=".09" stroke-width="1.5" opacity=".72"/>
+    <path d="M84 67L160 93M106 65L181 91" opacity=".63"/>
+    <path d="M121 51L144 41L163 47M146 60L169 50L196 59L174 69L146 60Z" stroke="#f8bd64" stroke-width="3"/>
+    <path d="M231 95L254 84V112L242 110L231 123Z" fill="#f8bd64" stroke="#181b22" stroke-width="2"/>
+  {% endcase %}
+</svg>

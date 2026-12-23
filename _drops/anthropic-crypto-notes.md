@@ -9,17 +9,27 @@ date: 2026-12-22 10:49:43 -0800
 lab: Anthropic
 source: https://github.com/anthropics/crypto-notes
 snapshot: https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9
-description: My preliminary reading of 222 notes, with a look at eight reports from NIST’s PQC Forum and four examples of how to interpret the claims.
+description: I mapped 222 research notes and chose four for a closer look. A second map compares the assumptions in 29 notes on public-key encryption.
+lead: I used AI to map 222 numbered entries. I’ll start with eight reports discussed on NIST’s PQC Forum, then explain why I picked four notes for a closer look.
 cover: crypto-notes.svg
 cover_label: Explore Map
 explorer: crypto_notes
 ---
 
+<nav class="essay-nav" aria-label="In This Article">
+  <a href="#pqc-forum">PQC Forum</a>
+  <a href="#analysis">Four Notes</a>
+  <a href="#map">Interactive Map</a>
+  <a href="{{ page.url | append: 'public-key-map/' | relative_url }}">29-Note Public-Key Map</a>
+  <a href="#more-notes">Further Reading</a>
+  <a href="#sources">Sources</a>
+</nav>
+
 <section class="forum-review" id="pqc-forum" aria-labelledby="forum-title">
   <div class="forum-overview">
     <div>
       <h2 id="forum-title">What I Took from the Analysis on NIST’s PQC Forum</h2>
-      <p>I’d like to thank <strong>Markku-Juhani O. Saarinen</strong> for <a href="https://groups.google.com/a/list.nist.gov/d/msgid/pqc-forum/5a644508-f0d9-4501-a152-a0fd3086cacbn%40list.nist.gov">his analysis</a>. His team rated one of eight reports Medium and reported no direct violation of the candidates’ stated technical security claims.</p>
+      <p>I’d like to thank <strong>Markku-Juhani O. Saarinen</strong> for <a href="https://groups.google.com/a/list.nist.gov/d/msgid/pqc-forum/5a644508-f0d9-4501-a152-a0fd3086cacbn%40list.nist.gov">his analysis</a> of four signature candidates. His team rated one of eight reports Medium and reported no direct violation of the candidates’ stated technical security claims.</p>
     </div>
     <figure class="review-tally">
       <figcaption>Saarinen’s Team · 5 New Reports, 3 Revisions</figcaption>
@@ -58,7 +68,7 @@ explorer: crypto_notes
 
 {% include crypto-explorer.html %}
 
-<section class="more-readings" id="more-notes" aria-labelledby="more-title">
+<section class="more-readings" id="more-notes" tabindex="-1" aria-labelledby="more-title">
   <h2 id="more-title">Further Reading</h2>
   <div>
     {% for note in site.data.crypto_readings offset:4 %}

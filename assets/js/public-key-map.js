@@ -4,6 +4,7 @@
   const $ = s => root.querySelector(s);
   const graph = $('#route-graph');
   const panel = $('#route-detail');
+  const stacked = window.matchMedia('(max-width: 900px)');
   const table = $('#route-table');
   const controls = $('#route-controls');
   const query = $('#route-search');
@@ -88,7 +89,8 @@
         node.style.left = n.xy[0]/5.12+'%';
         node.style.top = n.xy[1]/5.12+'%';
         node.style.setProperty('--tone',group.color);
-        node.addEventListener('click',()=>choose(n));
+        // Keyboard activation on a stacked map scrolls the selected node out of view.
+        node.addEventListener('click',event=>choose(n,stacked.matches && event.detail===0));
         const preview = () => {
           tip.textContent = num(n.id)+' · '+n.title;
           tip.hidden = false;
@@ -233,7 +235,7 @@
     history.replaceState(null,'','#note-'+chosen.id);
     update();
     if (focus||wasTable) panel.querySelector('h2').focus({preventScroll:true});
-    if (window.matchMedia('(max-width: 900px)').matches) {
+    if (stacked.matches) {
       $('.route-overview').scrollIntoView({block:'nearest'});
     } else if (wasTable || focus) {
       $('#route-map').scrollIntoView({block:'nearest'});
@@ -298,7 +300,7 @@
     compareWith.addEventListener('change',comparison);
     $('#route-copy').addEventListener('click',async e=>{
       const button=e.currentTarget;
-      const href=new URL('#note-'+chosen.id,location.href).href;
+      const href=location.origin+location.pathname+'#note-'+chosen.id;
       try {
         await navigator.clipboard.writeText(href);
         button.textContent='Link Copied';

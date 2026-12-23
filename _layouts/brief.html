@@ -1,0 +1,30 @@
+---
+layout: frontier
+---
+<article class="release-note" data-lab="{{ page.lab | slugify }}">
+  <a class="back" href="{{ '/frontier-drops/' | relative_url }}#release-{{ page.slug }}">← Release Timeline</a>
+  <header>
+    <div>
+      <div class="byline">
+        {% include frontier-lab.html lab=page.lab second=page.second_lab %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      </div>
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+    </div>
+    <div class="release-art graph">{% include drop-art.html art=page.art %}</div>
+  </header>
+  <div class="prose">
+    {{ content }}
+    <section class="release-sources" id="sources" aria-label="Sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="{{ page.source }}">{{ page.source_name | escape }} ↗</a></li>
+        {% for reference in page.references %}
+        <li><a href="{{ reference.url }}">{{ reference.name | escape }} ↗</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</article>
+{% include release-pager.html %}

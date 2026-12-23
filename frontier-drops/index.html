@@ -21,23 +21,37 @@ description: AI-assisted analysis, verification, and visualization of cryptograp
 <section aria-labelledby="releases">
   <div class="timeline-heading">
     <h2 id="releases">Release Timeline</h2>
-    <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m-4-4 4 4 4-4M12 5h9m-9 5h6m-4 5h2"/></svg>Newest First</span>
+    <nav class="month-nav" aria-label="Jump to Month">
+      {% for drop in drops %}
+        {% assign month = drop.date | date: "%Y-%m" %}
+        {% if month != nav_month %}<a href="#month-{{ month }}" aria-label="{{ drop.date | date: '%B %Y' }}">{{ drop.date | date: "%b" }}</a>{% endif %}
+        {% assign nav_month = month %}
+      {% endfor %}
+    </nav>
+    <span class="sort-order"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m-4-4 4 4 4-4M12 5h9m-9 5h6m-4 5h2"/></svg>Newest First</span>
   </div>
   <ol class="timeline">
     {% for drop in drops %}
-    <li data-lab="{{ drop.lab | slugify | escape }}">
-      <time datetime="{{ drop.date | date_to_xmlschema }}">{{ drop.date | date: "%b %-d" }}<span>{{ drop.date | date: "%Y" }}</span></time>
+    {% assign month = drop.date | date: "%Y-%m" %}
+    <li id="release-{{ drop.slug }}" data-lab="{{ drop.lab | slugify | escape }}"{% if drop.art %} class="short-release"{% endif %}>
+      <time {% if month != previous_month %}id="month-{{ month }}" {% endif %}datetime="{{ drop.date | date_to_xmlschema }}">{{ drop.date | date: "%b %-d" }}<span>{{ drop.date | date: "%Y" }}</span></time>
+      {% assign previous_month = month %}
       <article class="drop-card">
         <div class="card-copy">
           <div class="byline">
-            {% include frontier-lab.html lab=drop.lab %}
+            {% include frontier-lab.html lab=drop.lab second=drop.second_lab %}
             <span class="kicker">Drop {{ forloop.rindex | prepend: '00' | slice: -3, 3 }}</span>
           </div>
           <h3><a href="{{ drop.url | relative_url }}">{{ drop.title | escape }}</a></h3>
           <p>{{ drop.description | escape }}</p>
           <div class="actions">
-            <a class="primary" href="{{ drop.url | relative_url }}">Read Analysis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-            <a class="source" href="{{ drop.source }}">Source <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            {% if drop.art %}{% assign action = 'Read Note' %}{% else %}{% assign action = 'Read Analysis' %}{% endif %}
+            <a class="primary" href="{{ drop.url | relative_url }}" aria-label="{{ action }} · {{ drop.title | escape }}">{{ action }} <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            {% if drop.references %}
+            <a class="source" href="{{ drop.url | relative_url }}#sources" aria-label="Sources for {{ drop.title | escape }}">Sources <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            {% else %}
+            <a class="source" href="{{ drop.source | escape }}" aria-label="Source for {{ drop.title | escape }}">Source <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            {% endif %}
           </div>
         </div>
         {% if drop.cover %}
@@ -45,9 +59,12 @@ description: AI-assisted analysis, verification, and visualization of cryptograp
           {% include {{ drop.cover }} %}
           <span>{{ drop.cover_label | escape }} <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span>
         </a>
+        {% elsif drop.art %}
+        <a class="release-art graph" href="{{ drop.url | relative_url }}" tabindex="-1" aria-label="Read {{ drop.title | escape }}">{% include drop-art.html art=drop.art %}</a>
         {% endif %}
       </article>
     </li>
     {% endfor %}
   </ol>
+  <p class="archive-scope">I follow selected releases in cryptography, complexity theory and formal verification. Dates refer to public releases, with repository updates dated in California time. <a href="#releases">Back to Newest ↑</a></p>
 </section>

@@ -23,7 +23,7 @@
     <a class="reading-map" href="{{ page.url | append: 'public-key-map/' | relative_url }}#note-18">Compare the 29 Public-Key Notes ↗</a>
     {% when 192 %}
     <p>A word equation asks whether strings can replace variables so that the two sides match. Here a length constraint is a linear equation in the lengths of the strings. There are algorithms for each problem separately.</p>
-    <p>I start with the paper’s first example. Can I put the same word <i>X</i> on either side of <b>ab</b> and get equal strings? Can <i>X</i> have odd length?</p>
+    <p>I start with the paper’s first example. Can I put the same word <i>X</i> on either side of <b>ab</b> and get equal strings? Can <i>X</i> also have odd length? I can write that second condition as |<i>X</i>| = 2<i>k</i> + 1 for a nonnegative integer <i>k</i>.</p>
     <figure class="word-example">
       <figcaption>Try a Word in <span>abX = Xab</span></figcaption>
       <fieldset hidden>
@@ -38,11 +38,11 @@
       </div>
       <p role="status">The words match. X has length 2, which is even.</p>
     </figure>
-    <p>Any solution of length at least two has to start with <b>ab</b>. Cross out that prefix on both sides and the shorter word solves the same equation. No single letter works, so I must end with the empty word. Every solution consists of copies of <b>ab</b>, and every length is even.</p>
+    <p>Compare <b>abab</b> and <b>aabb</b>. Both have length four, but only the first satisfies the word equation. Any solution of length at least two has to start with <b>ab</b>. Cross out that prefix on both sides and the shorter word solves the same equation. No single letter works, so I must end with the empty word. Every solution consists of copies of <b>ab</b>, and every length is even.</p>
     <h3>What Changes in the General Problem?</h3>
     <p>Theorem 1.1 concerns a single word equation over an alphabet of at least two letters, with a finite set of linear equations on the lengths. Each variable may occur at most once on each side. The paper reports that no algorithm can decide solvability for every such input.</p>
     <p>Page 2 gives a useful comparison. For equations with that restriction, a decision procedure is known when the variables occur in the same order on both sides. The paper’s construction changes their order and uses many variables. The one-variable example above illustrates the constraint. It cannot establish the general result.</p>
-    <p>The paper credits Li with the same result even when each variable occurs exactly once on each side. It credits Gambhir with undecidability without the restriction on occurrences. I compare this with <a href="#read-191">Note 191</a>, where the size of the matrices and the number of matrices play different roles.</p>
+    <p>The paper credits <a href="https://doi.org/10.5281/zenodo.24798098">Qiaoshu Li</a> with the same result even when each variable occurs exactly once on each side. It credits <a href="https://arxiv.org/abs/2612.13897">Sankalp Gambhir</a> with undecidability without the restriction on occurrences. I compare this with <a href="#read-191">Note 191</a>, where the size of the matrices and the number of matrices play different roles.</p>
     {% when 191 %}
     <p>Give me a finite collection of 2 × 2 integer matrices. Can I multiply some nonempty sequence of them, in any order and with repetitions, and get the zero matrix?</p>
     <p>For example, take two projections. One keeps only the first coordinate and the other keeps only the second. Applying them in turn sends every vector to zero.</p>

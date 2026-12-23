@@ -68,6 +68,7 @@
           <span role="status"></span>
           <button type="button" class="reset" hidden>Clear Filters</button>
           <span class="compare-hint">+ Compare</span>
+          <a class="skip-link" href="#more-notes">Skip Entry List</a>
         </div>
         <div class="directory" aria-label="Entry list" role="region" tabindex="0"></div>
         <div class="record" aria-label="Selected entry" role="region" tabindex="-1" hidden></div>
@@ -75,8 +76,10 @@
     </div>
     <p class="caption">I’ve included 75 suggested reading steps among the 653 labels on 428 directed pairs. <a href="#sources">Sources and Counting Method</a></p>
     <dialog class="comparison-dialog" aria-labelledby="comparison-title">
-      <form method="dialog"><button aria-label="Close comparison">×</button></form>
-      <h2 id="comparison-title">Compare Entries</h2>
+      <form method="dialog">
+        <h2 id="comparison-title">Compare Entries</h2>
+        <button aria-label="Close comparison">×</button>
+      </form>
       <div class="comparison-content"></div>
     </dialog>
   </div>

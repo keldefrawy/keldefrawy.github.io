@@ -46,7 +46,7 @@
   const artifact = {'code-dir':'Code','vectors-dir':'Test Vectors','benchmark-dir':'Benchmarks',
     'lean-guide':'Lean Guide',lean:'Lean Files',paper:'Paper',manifest:'Manifest',soundness:'Soundness Documentation'};
 
-  function start({areas, topics, notes, edges, trails, details}) {
+  function start({areas, notes, edges, trails, details}) {
     const catalog = $('.catalog');
     const form = $('.catalog-tools');
     const fields = form.elements;
@@ -193,6 +193,8 @@
       form.reset();
       fields[key].value = value;
       showList();
+      list.focus({preventScroll:true});
+      list.scrollIntoView({block:'nearest'});
     }
 
     function pinButton(id) {
@@ -319,8 +321,8 @@
       const headline=el('h3',n.title);
       const body=el('div',null,'record-body');
       body.append(el('span',pad(id)+' · '+subtitle(n),'record-label'),headline);
-      const intro=n.summary || topics[n.topic]?.about || 'Start here for the repository introduction and licensing information.';
-      body.append(el('p',intro));
+      const intro=n.summary || (id===0 && 'Start here for the repository introduction and licensing information.');
+      if (intro) body.append(el('p',intro));
       if (document.getElementById('read-'+id)) {
         const essay=el('a',id===18?'Why Note 018 Caught My Attention →':'Read My Notes →','group-link');
         essay.href='#read-'+id;
@@ -335,14 +337,15 @@
       const source=el('a',n.folder ? 'Original Folder ↗' : 'Source Index · '+String(id).padStart(6,'0')+' ↗');
       source.href = root.dataset.snapshot+'/notes'+(n.folder?'/'+n.folder:'');
       const actions=el('div',null,'record-actions');
+      const permalink=location.origin+location.pathname+'#note-'+id;
       const copy=button('Copy Link',async()=>{
         try {
-          await navigator.clipboard.writeText(new URL('#note-'+id,location.href).href);
+          await navigator.clipboard.writeText(permalink);
           copy.textContent='Link copied';
         } catch {
           const url=el('input');
           url.readOnly=true;
-          url.value=new URL('#note-'+id,location.href).href;
+          url.value=permalink;
           url.setAttribute('aria-label','Link to This Entry');
           copy.replaceWith(url);
           url.select();

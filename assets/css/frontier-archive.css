@@ -1,0 +1,73 @@
+.month-nav { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.month-nav a, .archive-scope a { color: var(--accent-deep); font-size: 15px; font-weight: 550; }
+.month-nav a:hover, .archive-scope a:hover, .release-pager a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.timeline-heading .sort-order { border-left: 1px solid var(--line); padding-left: 20px; margin-left: 20px; }
+.timeline li, .timeline time { scroll-margin-top: 22px; }
+.timeline .short-release .drop-card { grid-template-columns: minmax(0,1fr) 30%; }
+.short-release .card-copy { padding: 25px 32px; }
+.short-release .card-copy h3 { margin: 13px 0 9px; font-size: clamp(31px,3.05vw,42px); line-height: 1.1; }
+.short-release .card-copy p { font-size: 16px; line-height: 1.45; }
+.short-release .actions { margin-top: 14px; }
+.short-release .primary { font-size: 15px; padding: 8px 16px; gap: 10px; }
+.other-lab { color: #202020; }
+[data-lab="openai"] .other-lab { color: #b3471d; }
+.other-lab > span { margin-right: 4px; color: var(--secondary); }
+.release-art {
+  display: grid; place-items: center; min-width: 0; overflow: hidden;
+  --graph-center: #262b34; --graph-edge: #131820;
+  color: #e6edf3;
+}
+[data-lab="anthropic"] .release-art { color: #ff925e; --graph-center: #33262a; --graph-edge: #1a1719; }
+.release-art svg { width: 100%; max-height: 100%; }
+a.release-art:focus-visible { outline-offset: -5px; }
+a.release-art:hover { color: #fff; }
+.archive-scope { font-size: 15px; color: var(--secondary); margin-top: 32px; text-wrap: pretty; }
+.archive-scope a { display: inline-block; margin-left: 10px; }
+.release-note { margin: 28px auto 0; max-width: 1080px; }
+.release-note .back { margin: 0 0 20px; }
+.release-note > header { display: grid; grid-template-columns: minmax(0, 1fr) 34%; gap: 38px; align-items: center; padding: 0 0 32px; border-bottom: 1px solid var(--line); }
+.release-note .release-art { border-radius: 16px; aspect-ratio: 1.55; }
+.release-note .byline { color: var(--secondary); flex-wrap: wrap; row-gap: 6px; }
+.release-note .lab { color: #202020; }
+.release-note[data-lab="anthropic"] .lab { color: #b3471d; }
+.release-note h1 { color: var(--accent-deep); font: 400 clamp(42px,5.1vw,68px)/1.02 var(--serif); letter-spacing: -.04em; margin: 14px 0 18px; }
+.release-note header p { font-size: clamp(17px,1.5vw,20px); color: var(--secondary); text-wrap: pretty; }
+.release-note .prose h2 { font-size: clamp(28px,3vw,36px); margin: 1em 0 0; }
+.release-sources { font: 16px/1.55 system-ui,sans-serif; border-top: 1px solid var(--line); margin-top: 32px; }
+.prose .release-sources h2 { font: 600 18px/1.5 system-ui,sans-serif; letter-spacing: -.02em; }
+.release-pager { max-width: 750px; margin: 32px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+.release-pager a { color: var(--accent-deep); font-weight: 550; text-wrap: balance; }
+.release-pager span { display: block; color: var(--secondary); font: 500 13px/1.5 system-ui,sans-serif; margin-bottom: 5px; }
+.release-pager .newer { text-align: right; grid-column: 2; }
+.release-pager a:only-child { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .short-release .card-copy { padding: 22px; }
+  .release-note > header { gap: 24px; }
+}
+@media (max-width: 720px) {
+  .timeline-heading .sort-order { display: none; }
+  .month-nav { gap: 12px; }
+  .month-nav a { font-size: 14px; }
+  .timeline .short-release .drop-card { display: block; position: relative; }
+  .short-release .release-art { position: absolute; right: 14px; top: 16px; width: 82px; height: 56px; border-radius: 8px; }
+  .short-release .byline { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; min-height: 56px; padding-right: 82px; }
+  .short-release .kicker { border: none; padding: 0; font-size: 11px; }
+  .short-release .lab { flex-wrap: wrap; row-gap: 0; }
+  .short-release .card-copy { padding: 16px; }
+  .short-release .card-copy h3 { font-size: 29px; }
+  .short-release .card-copy p { font-size: 15px; }
+  .short-release .actions { gap: 17px; }
+  .short-release .primary { padding: 10px 14px; font-size: 14px; }
+  .release-note > header { display: block; padding-bottom: 20px; }
+  .release-note .release-art { margin-top: 18px; width: 100%; aspect-ratio: 2.6; }
+  .release-note h1 { font-size: clamp(36px,8vw,48px); }
+  .release-pager { font-size: 14px; }
+  .archive-scope a { display: block; margin: 12px 0; }
+}
+@media (max-width: 380px) {
+  .month-nav { gap: 8px; }
+  .timeline-heading h2 { font-size: 18px; }
+  .short-release .release-art { width: 68px; height: 48px; }
+  .short-release .lab { gap: 4px; font-size: 14px; }
+  .short-release .byline { padding-right: 70px; }
+}

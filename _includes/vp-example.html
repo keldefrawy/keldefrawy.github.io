@@ -1,0 +1,26 @@
+<figure class="vp-example" aria-labelledby="vp-caption">
+  <figcaption id="vp-caption">How Many Gates Does Repeated Squaring Take?</figcaption>
+  <p>Over the rationals, I add <i>x</i> and <i>y</i> once. To square the result, I feed it into both inputs of a single multiplication gate.</p>
+  <div class="vp-control" hidden>
+    <label for="vp-squares">Squarings <i>k</i> = <b data-squares>4</b></label>
+    <input id="vp-squares" type="range" min="1" max="10" value="4" step="1">
+  </div>
+  <div class="vp-diagram" aria-hidden="true">
+    <div class="vp-chain">
+      <span class="vp-stage"><b>+</b><span>1</span></span>
+      {% assign vp_degree = 1 %}
+      {% for step in (1..10) %}
+        {% assign vp_degree = vp_degree | times: 2 %}
+        <span class="vp-stage" data-square="{{ step }}"{% if step > 4 %} hidden{% endif %}><b>×</b><span>{{ vp_degree }}</span></span>
+      {% endfor %}
+    </div>
+    Degree after each gate
+  </div>
+  <output for="vp-squares" aria-live="polite" aria-atomic="true">
+    <span>Polynomial<strong role="img" aria-label="x plus y, raised to the power 16">(<i>x</i> + <i>y</i>)<sup>16</sup></strong></span>
+    <span>Gates<strong data-gates>5</strong></span>
+    <span>Terms<strong data-terms>17</strong></span>
+  </output>
+  <p>The expansion has one term for each power of <i>x</i> from 0 to 2<sup><i>k</i></sup>. Counting those terms misses the reuse in the circuit. With <i>k</i> as the family index, the degree grows exponentially, while both VP and VNP require polynomially bounded degree.</p>
+  <p>For an example within VP, multiply <i>k</i> sums of two variables, using a fresh pair each time. This takes <i>k</i> additions and <i>k</i> − 1 multiplications. The degree is <i>k</i>, yet the expansion still has 2<sup><i>k</i></sup> terms.</p>
+</figure>

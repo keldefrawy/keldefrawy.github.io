@@ -1,0 +1,28 @@
+<figure class="automata-example" aria-labelledby="automata-caption">
+  <figcaption id="automata-caption">Can I Get from Left to Right?</figcaption>
+  <p>Start at either dot on the left. Each letter tells you which lines you can follow to the next column.</p>
+  <div class="automata-board">
+    <svg viewBox="0 0 420 154" role="img" aria-labelledby="automata-description">
+      <title id="automata-description">Each A goes from the top dot to the bottom dot. B lets you stay level or move from bottom to top.</title>
+      <text x="86" y="31">A</text>
+      <text x="210" y="31" data-letter>B</text>
+      <text x="334" y="31">A</text>
+      <path class="automata-level" d="M148 58H272 M148 130H272"/>
+      <path class="automata-route" d="M24 58L148 130 M272 58L396 130"/>
+      <path class="automata-route automata-middle" d="M148 130L272 58"/>
+      <circle cx="24" cy="58" r="9" class="automata-route"/>
+      <circle cx="24" cy="130" r="9"/>
+      <circle cx="148" cy="58" r="9"/>
+      <circle cx="148" cy="130" r="9" class="automata-route"/>
+      <circle cx="272" cy="58" r="9" class="automata-route"/>
+      <circle cx="272" cy="130" r="9"/>
+      <circle cx="396" cy="58" r="9"/>
+      <circle cx="396" cy="130" r="9" class="automata-route"/>
+    </svg>
+  </div>
+  <div class="automata-controls">
+    <button type="button" hidden>Remove middle diagonal</button>
+    <p role="status" aria-atomic="true"><strong>ABA has a path.</strong> Follow the thick line down, up and down again.</p>
+  </div>
+  <p>I made up these letters to illustrate how to read a word. Proving how many states a machine needs takes a separate argument.</p>
+</figure>

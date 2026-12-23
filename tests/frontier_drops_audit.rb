@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "date"
 require "yaml"
 
 # Check the static Jekyll index and its generated artwork without a network request.
@@ -37,12 +38,39 @@ abort "Keep Atom available to readers through discovery only" unless layout.incl
   abort "Drops must be newest first" unless read.call("frontier-drops/#{page}").match?(/site\.drops\s*\|\s*sort: ['"]date['"]\s*\|\s*reverse/)
 end
 
+art = read.call("_includes/drop-art.html").scan(/{% when '([^']+)' %}/).flatten
+drops = Dir.glob("_drops/*.md", base: root).to_h do |path|
+  data = YAML.safe_load(read.call(path).split(/^---\s*$/, 3).fetch(1), permitted_classes: [Date, Time])
+  slug = File.basename(path, ".md")
+  if data["layout"] == "brief"
+    abort "Missing illustration for #{slug}" unless art.include?(data.fetch("art"))
+    abort "Missing second source for #{slug}" if data["second_lab"] && !data["references"]&.any?
+    urls = [data.fetch("source")] + data.fetch("references", []).map { |ref| ref.fetch("url") }
+    abort "Check sources for #{slug}" unless urls.uniq == urls && urls.all? { |url| url.start_with?("https://") }
+  end
+  [slug, data]
+end
+{ "openai-math" => "2026-10-06", "vp-vs-vnp" => "2026-11-23", "anthropic-sqisign" => "2026-12-21" }.each do |slug, date|
+  abort "Check release date for #{slug}" unless drops.fetch(slug).fetch("date").to_s == date
+end
+abort "Check public announcement title" unless %w[Subexponential SQIsign MIKE].all? { |name| drops["anthropic-sqisign"]["title"].include?(name) }
+abort "Check interactive example" unless read.call("_drops/vp-vs-vnp.md").include?("include vp-example.html") &&
+  layout.include?("/assets/js/vp-example.js") && read.call("_includes/vp-example.html").include?('id="vp-squares"')
+abort "Check automata example" unless drops.fetch("openai-math")["automata_example"] &&
+  read.call("_drops/openai-math.md").include?("include automata-example.html") &&
+  layout.include?("/assets/js/automata-example.js") && read.call("_includes/automata-example.html").include?('role="status"')
+%w[brief drop].each do |template|
+  abort "Missing archive navigation" unless read.call("_layouts/#{template}.html").include?("include release-pager.html")
+end
+
 # The interactive directory additionally includes the guide. Its topic labels
 # come from the December catalog, while file counts come from the Git tree.
 catalog = JSON.parse(read.call("assets/data/frontier-catalog.json"))
 entries = catalog.fetch("notes")
 ids = entries.map { |entry| entry.fetch("id") }
 abort "The browser indexes the directory by folder number" unless ids == (0..222).to_a
+abort "Check source for the automata article" unless entries[166]["folder"] == "000166-sakoda-sipser-one-way-liveness" &&
+  entries[166]["summary"] == by_id[166].fetch("summary")
 area_ids = catalog.fetch("areas").map { |a| a.fetch("id") }
 abort "Check the 21 research areas" unless area_ids.size == 21 && entries.map { |e| e.fetch("area") }.uniq.sort == area_ids.sort
 abort "Check the 227 tags" unless entries.flat_map { |e| e.fetch("tags") }.uniq.size == 227
@@ -126,9 +154,11 @@ abort "Broken note links" unless (links - reader_ids).empty?
 abort "Check Note 215 qualifier" unless entries.fetch(215).fetch("summary").include?("odd m")
 abort "Check singular byline" unless essays.first.fetch("reason").include?("Note 018 caught my attention")
 abort "Forum must precede the picks" unless article.index('id="pqc-forum"') < article.index('include crypto-highlights.html')
+abort "Missing catalog skip destination" unless read.call("_includes/crypto-explorer.html").include?('href="#more-notes"') &&
+  article.match?(/id="more-notes"[^>]*tabindex="-1"/)
 abort "Check review tally" unless article.scan(/<li><strong>(\d+)<\/strong>/).flatten == %w[1 5 2]
 abort "Missing preliminary review disclosure" unless article.include?("preliminary analysis") && article.include?("212 PDFs")
 copy = [article, reader, read.call("_data/crypto_readings.yml"), read.call("_includes/crypto-explorer.html")].join("\n")
 abort "Check provisional wording" if copy.match?(/\b(breakthrough|remarkable|most (surprising|urgent|interesting))\b/i)
 
-puts "Frontier Drops audit passed (#{entries.size} entries, #{area_ids.size} areas, #{edges.size} links)."
+puts "Frontier Drops audit passed (#{drops.size} releases, #{entries.size} entries, #{area_ids.size} areas, #{edges.size} links)."

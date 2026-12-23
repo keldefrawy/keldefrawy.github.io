@@ -25,7 +25,12 @@
 .pick-reason { color: var(--secondary); font-size: 15px; line-height: 1.43; margin-bottom: 14px; text-wrap: pretty; }
 .pick-link { display: flex; align-items: center; justify-content: space-between; margin-top: auto; font: 600 13px var(--mono); }
 .pick-link span { font: 22px/1 system-ui, sans-serif; }
-.essay-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 26px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.essay-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 24px; padding-bottom: 16px; }
+.essay-nav a { display: inline-flex; align-items: center; min-height: 32px; }
+@media (max-width: 560px) {
+  .essay-nav { gap: 2px 14px; }
+  .analysis .essay-nav a { font-size: 14px; min-height: 36px; }
+}
 .essay-nav a, .reading-links a, .reading-map { font-size: 15px; color: var(--accent-deep); font-weight: 550; }
 .essay-nav a:hover, .more-readings a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .more-readings { margin: 34px auto 0; border-block: 1px solid var(--line); padding: 22px 0; }

@@ -14,7 +14,7 @@ image:
   <header class="route-intro">
     <a href="{{ article }}#public-key-constructions">← Inside Anthropic’s crypto-notes</a>
     <h1>Public-Key Construction <em>Map</em></h1>
-    <p>I mapped 29 notes to compare what the authors assume with what they say they can build. Choose a number to see both and follow the links to related notes.</p>
+    <p>Choose a number to compare assumptions and reported constructions across 29 notes. I’ve summarized the authors’ claims and haven’t independently verified the proofs.</p>
   </header>
 
   <form id="route-controls" role="search" hidden>
@@ -113,8 +113,10 @@ image:
     <a href="{{ article }}#sources">Sources and Counting Method</a>
   </details>
   <dialog id="route-dialog" aria-labelledby="compare-title">
-    <form method="dialog"><button aria-label="Close Comparison">×</button></form>
-    <h2 id="compare-title">Compare Notes</h2>
+    <form method="dialog">
+      <h2 id="compare-title">Compare Notes</h2>
+      <button aria-label="Close Comparison">×</button>
+    </form>
     <label>Compare With <select id="compare-with"></select></label>
     <div id="compare-pair"></div>
     <h3>Direct Connections</h3>
