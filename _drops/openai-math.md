@@ -27,4 +27,4 @@ I’d read this alongside [Note 166 in Anthropic’s later collection]({{ '/fron
 
 {% include automata-example.html %}
 
-The repository groups related papers into families. That distinction became important when OpenAI [revised the collection the next day]({{ '/frontier-drops/openai-math-revisions/' | relative_url }}).
+The repository groups related papers into families. [OpenAI’s October 7 revision log]({{ '/frontier-drops/openai-math-revisions/' | relative_url }}) shows why I also track which papers depend on a shared argument.

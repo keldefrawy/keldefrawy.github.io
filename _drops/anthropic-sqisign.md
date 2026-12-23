@@ -10,6 +10,8 @@ source_name: NIST’s PQC Forum archive · Steve Weis, December 21
 references:
   - name: NIST’s third round of additional digital signatures
     url: https://csrc.nist.gov/News/2026/nist-advances-9-candidates-to-the-3rd-round-of-pqc
+  - name: NIST’s Round 3 roster and HAWK withdrawal notice
+    url: https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures
   - name: MIKE project · Module Isogeny Key Exchange
     url: https://mike.isogeni.es/
   - name: Public reporting on the announcement, December 22
@@ -18,7 +20,7 @@ references:
 
 ## A Signature and a Key Exchange
 
-The two names in the announcement refer to different tasks. **SQIsign** is a digital signature scheme. NIST lists it among the nine candidates in the third round of its additional signatures process.
+The two names in the announcement refer to different tasks. **SQIsign** is a digital signature scheme. On May 14, 2026, NIST announced nine candidates for the third round of its additional signatures process, including SQIsign. The HAWK team subsequently withdrew its submission, leaving eight candidates as of December 21.
 
 **MIKE** stands for Module Isogeny Key Exchange. Its designers describe it as a non-interactive way for two parties to agree on a shared key. A mention on NIST’s discussion list doesn’t confer candidate status.
 
