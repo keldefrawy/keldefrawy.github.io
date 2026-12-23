@@ -4970,6 +4970,15 @@ body.quick-abstract-dialog-open {
   text-underline-offset: 0.16em;
 }
 
+.home-profile-links {
+  white-space: nowrap;
+}
+
+.home-profile-links__joiner {
+  color: #267cb9;
+  font-weight: 600;
+}
+
 .home-page-content a:hover,
 .home-page-content a:focus {
   font-weight: inherit;

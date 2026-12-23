@@ -24,11 +24,13 @@ checks = {
       exploration_links.first == "[Analysis of Frontier Lab Drops]({{ '/frontier-drops/' | relative_url }})" &&
       homepage.include?("[Browse publications by research area]") &&
       homepage.include?("[Scientific knowledge maps]"),
-  "keeps matching external profile links in Scholar then ResearchGate order" =>
-    exploration_links.last(2) == [
-      "[Google Scholar](https://scholar.google.com/citations?user=e9UP75IAAAAJ&hl=en)",
-      "[ResearchGate](https://www.researchgate.net/profile/Karim-Eldefrawy-2)"
-    ],
+  "balances the publication cards at four bullets each" =>
+    publication_links.length == 4 && exploration_links.length == 4,
+  "keeps Scholar and ResearchGate as separate links in one bullet" =>
+    exploration_links.last == '<span class="home-profile-links"><a href="https://scholar.google.com/citations?user=e9UP75IAAAAJ&amp;hl=en">Google Scholar</a> <span class="home-profile-links__joiner">and</span> <a href="https://www.researchgate.net/profile/Karim-Eldefrawy-2">ResearchGate</a></span>',
+  "keeps the profile links inline with a matching non-link joiner" =>
+    styles.match?(/\.home-profile-links\s*\{\s*white-space:\s*nowrap;/m) &&
+      styles.match?(/\.home-profile-links__joiner\s*\{\s*color:\s*#267cb9;\s*font-weight:\s*600;/m),
   "uses six equal cards in the wide homepage grid" =>
     styles.match?(/\.home-card--awards,\s*\.home-card--publications,\s*\.home-card--publication-exploration,\s*\.home-card--projects,\s*\.home-card--commercial,\s*\.home-card--talks\s*\{\s*grid-column:\s*span 2;/m),
   "keeps the tablet grid balanced without a full-width commercial card" =>

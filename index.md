@@ -54,8 +54,7 @@ Karim Eldefrawy, Ph.D., is the Co-founder & CTO of [Confidencial.io](https://www
 * [Analysis of Frontier Lab Drops]({{ '/frontier-drops/' | relative_url }})
 * [Browse publications by research area]({{ '/publications/' | relative_url }})
 * [Scientific knowledge maps]({{ '/knowledge/' | relative_url }})
-* [Google Scholar](https://scholar.google.com/citations?user=e9UP75IAAAAJ&hl=en)
-* [ResearchGate](https://www.researchgate.net/profile/Karim-Eldefrawy-2)
+* <span class="home-profile-links"><a href="https://scholar.google.com/citations?user=e9UP75IAAAAJ&amp;hl=en">Google Scholar</a> <span class="home-profile-links__joiner">and</span> <a href="https://www.researchgate.net/profile/Karim-Eldefrawy-2">ResearchGate</a></span>
 
 </article>
 
